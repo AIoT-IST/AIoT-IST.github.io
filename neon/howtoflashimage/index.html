@@ -13,18 +13,18 @@
     <link rel="stylesheet" href="/css/custom-table.css">
 
     
-    <link href="/css/nucleus.css?1794373406" rel="stylesheet">
-    <link href="/css/fontawesome-all.min.css?1794373406" rel="stylesheet">
-    <link href="/css/hybrid.css?1794373406" rel="stylesheet">
-    <link href="/css/featherlight.min.css?1794373406" rel="stylesheet">
-    <link href="/css/perfect-scrollbar.min.css?1794373406" rel="stylesheet">
-    <link href="/css/auto-complete.css?1794373406" rel="stylesheet">
-    <link href="/css/atom-one-dark-reasonable.css?1794373406" rel="stylesheet">
-    <link href="/css/theme.css?1794373406" rel="stylesheet">
-    <link href="/css/hugo-theme.css?1794373406" rel="stylesheet">
+    <link href="/css/nucleus.css?1795055174" rel="stylesheet">
+    <link href="/css/fontawesome-all.min.css?1795055174" rel="stylesheet">
+    <link href="/css/hybrid.css?1795055174" rel="stylesheet">
+    <link href="/css/featherlight.min.css?1795055174" rel="stylesheet">
+    <link href="/css/perfect-scrollbar.min.css?1795055174" rel="stylesheet">
+    <link href="/css/auto-complete.css?1795055174" rel="stylesheet">
+    <link href="/css/atom-one-dark-reasonable.css?1795055174" rel="stylesheet">
+    <link href="/css/theme.css?1795055174" rel="stylesheet">
+    <link href="/css/hugo-theme.css?1795055174" rel="stylesheet">
     
 
-    <script src="/js/jquery-3.3.1.min.js?1794373406"></script>
+    <script src="/js/jquery-3.3.1.min.js?1795055174"></script>
 
     <style>
       :root #header + #content > #left > #rlblock_left{
@@ -76,14 +76,14 @@
     <span data-search-clear=""><i class="fas fa-times"></i></span>
 </div>
 
-<script type="text/javascript" src="/js/lunr.min.js?1794373406"></script>
-<script type="text/javascript" src="/js/auto-complete.js?1794373406"></script>
+<script type="text/javascript" src="/js/lunr.min.js?1795055174"></script>
+<script type="text/javascript" src="/js/auto-complete.js?1795055174"></script>
 <script type="text/javascript">
     
         var baseurl = "https:\/\/aiot-ist.github.io\/";
     
 </script>
-<script type="text/javascript" src="/js/search.js?1794373406"></script>
+<script type="text/javascript" src="/js/search.js?1795055174"></script>
 
     
   </div>
@@ -2651,6 +2651,15 @@
 
 <p>This page covers how to flash a new operating system onto a NEON camera.</p>
 
+<ul>
+<li><a href="#step1">Step 1: Download images</a></li>
+<li><a href="#jnx-step2">Step 2: Flash the microSD card (JNX only)</a></li>
+<li><a href="#recovery">Step 3: Enter recovery mode</a></li>
+<li><a href="#flash-emmc">Step 4: Flash the eMMC</a></li>
+<li><a href="#jnx-restore-emmc">Appendix: Back up and restore the JNX eMMC</a></li>
+<li><a href="#module-id">Appendix: Identify the Jetson module (lsusb ID)</a></li>
+</ul>
+
 <p><a id="neon-2000-jnx"></a><a id="neon-2000-ono"></a></p>
 
 <div class="cols">
@@ -2677,7 +2686,9 @@
 <p>Requirements:</p>
 
 <ul>
-<li>A PC with Ubuntu, to flash the NEON over microUSB</li>
+<li>A PC with <strong>x86_64 Ubuntu</strong> (physical machine), to flash the NEON over microUSB</li>
+<li>JetPack 7.2.1: <strong>VirtualBox cannot be used</strong>, flashing will fail</li>
+<li>JetPack 7.2.1: install the host tools first: <code>sudo apt-get install xmlstarlet abootimg libxml2-utils zstd sshpass nfs-kernel-server</code></li>
 <li>microUSB cable</li>
 <li>2 pin jumpers, included with the NEON</li>
 <li>JNX only: microSD card of at least 32GB and a card reader</li>
@@ -2740,7 +2751,12 @@
 
 <tbody>
 <tr>
-<td align="center"><strong>6.2</strong> (36.4.3)<br>latest</td>
+<td align="center"><strong>7.2.1</strong> (39.2.1)<br>latest</td>
+<td align="left"><a href="https://sftp.adlinktech.com/image/Neon-ONO/mfi_neon2000-ono_4.tar.gz">mfi_neon2000-ono_4</a><br>MD5: <code>95017912f93224c4ad0ab4a6a2d70552</code></td>
+</tr>
+
+<tr>
+<td align="center"><strong>6.2</strong> (36.4.3)</td>
 <td align="left"><a href="https://sftp.adlinktech.com/image/Neon-ONO/mfi_jetson-orin-nano-neon2000-ono_4-36.4.3-rel.1v3.0_release.tbz2">rel.1v3.0</a><br>MD5: <code>9cd28146af3d9c3b7eff096be710d719</code></td>
 </tr>
 
@@ -2804,8 +2820,9 @@
 
 <ol>
 <li>Power on the NEON</li>
-<li>Short <strong>pins 5 and 6</strong> (RECOVERY, green box) and <strong>keep this jumper on</strong> until flashing is complete</li>
+<li>Short <strong>pins 5 and 6</strong> (RECOVERY, green box)</li>
 <li>Short <strong>pins 3 and 4</strong> (RESET, orange box) for 2 seconds until the power LED goes out, then remove this jumper. The power LED lights up again</li>
+<li>Remove the pins 5-6 jumper. The NEON stays in recovery mode</li>
 <li>Connect the microUSB cable to the NEON and the host PC</li>
 </ol>
 
@@ -2871,7 +2888,7 @@ Do not unplug the microUSB cable or the power while flashing.</p>
 </tbody>
 </table></div>
 
-<div class="col ono"><div class="col-title">Neon-2000-ONO</div>Unzip: <code>sudo tar -I lbzip2 -xf &lt;file&gt;</code></p>
+<div class="col ono"><div class="col-title">Neon-2000-ONO</div>Unzip: <code>sudo tar -I lbzip2 -xf &lt;file&gt;</code> (6.2 / 6.1 / 5.1.2), <code>sudo tar xf &lt;file&gt;</code> (7.2.1)</p>
 
 <table>
 <thead>
@@ -2885,6 +2902,13 @@ Do not unplug the microUSB cable or the power while flashing.</p>
 
 <tbody>
 <tr>
+<td align="center">7.2.1</td>
+<td align="left"><code>mfi_neon2000-ono_4</code></td>
+<td align="left"><code>sudo ./tools/kernel_flash/l4t_initrd_flash.sh --flash-only --massflash 15 jetson-orin-nano-neon2000 internal</code></td>
+<td align="left"><code>Flash is successful</code> (about 4 min)</td>
+</tr>
+
+<tr>
 <td align="center">6.2 / 6.1 / 5.1.2</td>
 <td align="left"><code>mfi_jetson-orin-nano-neon2000-ono_4-&lt;L4T&gt;-rel.&lt;ver&gt;</code><br>(no <code>_release</code> suffix)</td>
 <td align="left"><code>sudo ./tools/kernel_flash/l4t_initrd_flash.sh --flash-only --massflash 15 --network usb0</code></td>
@@ -2896,10 +2920,12 @@ Do not unplug the microUSB cable or the power while flashing.</p>
 </div>
 
 
-<p>When finished: power off the NEON, <strong>remove the pins 5-6 jumper</strong>, (JNX) make sure the microSD card from Step 2 is inserted, and power on.
+<p>When finished: power off the NEON, make sure the pins 5-6 jumper is removed, (JNX) make sure the microSD card from Step 2 is inserted, and power on.
 Check the version: <code>head -n1 /etc/nv_tegra_release</code></p>
 
 <p>More about flashing Jetson devices: <a href="https://docs.nvidia.com/jetson/archives/r34.1/DeveloperGuide/text/SD/FlashingSupport.html">NVIDIA documentation</a></p>
+
+<p>If flashing fails: power off the NEON, enter recovery mode again (Step 3), then flash again.</p>
 
 <hr />
 
@@ -2953,6 +2979,14 @@ sudo umount mntTemp
 rmdir mntTemp
 </code></pre></li>
 </ul>
+
+<hr />
+
+<h2 id="module-id">Appendix: Identify the Jetson module (lsusb ID)</h2>
+
+<p>Put the NEON in recovery mode (Step 3), then run on the host PC: <code>lsusb | grep 0955</code>. Images for different Jetson modules are not interchangeable. Source: <a href="https://docs.nvidia.com/jetson/archives/r36.2/DeveloperGuide/IN/QuickStart.html#to-determine-whether-the-developer-kit-is-in-force-recovery-mode">NVIDIA Jetson Linux Quick Start</a></p>
+
+<table style="width:auto"><thead><tr><th style="text-align:left;font-size:13px;line-height:1.4;padding:4px 12px">ID</th><th style="text-align:left;font-size:13px;line-height:1.4;padding:4px 12px">Jetson module</th></tr></thead><tbody><tr><td style="text-align:left;font-size:13px;line-height:1.4;padding:4px 12px"><code>0955:7623</code></td><td style="text-align:left;font-size:13px;line-height:1.4;padding:4px 12px">Orin Nano 4GB (Neon-2000-ONO)</td></tr><tr><td style="text-align:left;font-size:13px;line-height:1.4;padding:4px 12px"><code>0955:7523</code></td><td style="text-align:left;font-size:13px;line-height:1.4;padding:4px 12px">Orin Nano 8GB</td></tr><tr><td style="text-align:left;font-size:13px;line-height:1.4;padding:4px 12px"><code>0955:7423</code></td><td style="text-align:left;font-size:13px;line-height:1.4;padding:4px 12px">Orin NX 8GB</td></tr><tr><td style="text-align:left;font-size:13px;line-height:1.4;padding:4px 12px"><code>0955:7323</code></td><td style="text-align:left;font-size:13px;line-height:1.4;padding:4px 12px">Orin NX 16GB</td></tr><tr><td style="text-align:left;font-size:13px;line-height:1.4;padding:4px 12px"><code>0955:7e19</code></td><td style="text-align:left;font-size:13px;line-height:1.4;padding:4px 12px">Xavier NX (Neon-2000-JNX)</td></tr><tr><td style="text-align:left;font-size:13px;line-height:1.4;padding:4px 12px"><code>0955:7020</code></td><td style="text-align:left;font-size:13px;line-height:1.4;padding:4px 12px">Not in recovery mode, repeat Step 3</td></tr></tbody></table>
 
 
 
@@ -4513,19 +4547,19 @@ rmdir mntTemp
     <div style="left: -1000px; overflow: scroll; position: absolute; top: -1000px; border: none; box-sizing: content-box; height: 200px; margin: 0px; padding: 0px; width: 200px;">
       <div style="border: none; box-sizing: content-box; height: 200px; margin: 0px; padding: 0px; width: 200px;"></div>
     </div>
-    <script src="/js/clipboard.min.js?1794373406"></script>
-    <script src="/js/perfect-scrollbar.min.js?1794373406"></script>
-    <script src="/js/perfect-scrollbar.jquery.min.js?1794373406"></script>
-    <script src="/js/jquery.sticky.js?1794373406"></script>
-    <script src="/js/featherlight.min.js?1794373406"></script>
-    <script src="/js/highlight.pack.js?1794373406"></script>
+    <script src="/js/clipboard.min.js?1795055174"></script>
+    <script src="/js/perfect-scrollbar.min.js?1795055174"></script>
+    <script src="/js/perfect-scrollbar.jquery.min.js?1795055174"></script>
+    <script src="/js/jquery.sticky.js?1795055174"></script>
+    <script src="/js/featherlight.min.js?1795055174"></script>
+    <script src="/js/highlight.pack.js?1795055174"></script>
     <script>hljs.initHighlightingOnLoad();</script>
-    <script src="/js/modernizr.custom-3.6.0.js?1794373406"></script>
-    <script src="/js/learn.js?1794373406"></script>
-    <script src="/js/hugo-learn.js?1794373406"></script>
+    <script src="/js/modernizr.custom-3.6.0.js?1795055174"></script>
+    <script src="/js/learn.js?1795055174"></script>
+    <script src="/js/hugo-learn.js?1795055174"></script>
 
-    <link href="/mermaid/mermaid.css?1794373406" rel="stylesheet" />
-    <script src="/mermaid/mermaid.js?1794373406"></script>
+    <link href="/mermaid/mermaid.css?1795055174" rel="stylesheet" />
+    <script src="/mermaid/mermaid.js?1795055174"></script>
     <script>
         mermaid.initialize({ startOnLoad: true });
     </script>

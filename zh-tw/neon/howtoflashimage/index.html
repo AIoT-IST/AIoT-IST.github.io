@@ -13,18 +13,18 @@
     <link rel="stylesheet" href="/css/custom-table.css">
 
     
-    <link href="/css/nucleus.css?1794373406" rel="stylesheet">
-    <link href="/css/fontawesome-all.min.css?1794373406" rel="stylesheet">
-    <link href="/css/hybrid.css?1794373406" rel="stylesheet">
-    <link href="/css/featherlight.min.css?1794373406" rel="stylesheet">
-    <link href="/css/perfect-scrollbar.min.css?1794373406" rel="stylesheet">
-    <link href="/css/auto-complete.css?1794373406" rel="stylesheet">
-    <link href="/css/atom-one-dark-reasonable.css?1794373406" rel="stylesheet">
-    <link href="/css/theme.css?1794373406" rel="stylesheet">
-    <link href="/css/hugo-theme.css?1794373406" rel="stylesheet">
+    <link href="/css/nucleus.css?1795055175" rel="stylesheet">
+    <link href="/css/fontawesome-all.min.css?1795055175" rel="stylesheet">
+    <link href="/css/hybrid.css?1795055175" rel="stylesheet">
+    <link href="/css/featherlight.min.css?1795055175" rel="stylesheet">
+    <link href="/css/perfect-scrollbar.min.css?1795055175" rel="stylesheet">
+    <link href="/css/auto-complete.css?1795055175" rel="stylesheet">
+    <link href="/css/atom-one-dark-reasonable.css?1795055175" rel="stylesheet">
+    <link href="/css/theme.css?1795055175" rel="stylesheet">
+    <link href="/css/hugo-theme.css?1795055175" rel="stylesheet">
     
 
-    <script src="/js/jquery-3.3.1.min.js?1794373406"></script>
+    <script src="/js/jquery-3.3.1.min.js?1795055175"></script>
 
     <style>
       :root #header + #content > #left > #rlblock_left{
@@ -76,14 +76,14 @@
     <span data-search-clear=""><i class="fas fa-times"></i></span>
 </div>
 
-<script type="text/javascript" src="/js/lunr.min.js?1794373406"></script>
-<script type="text/javascript" src="/js/auto-complete.js?1794373406"></script>
+<script type="text/javascript" src="/js/lunr.min.js?1795055175"></script>
+<script type="text/javascript" src="/js/auto-complete.js?1795055175"></script>
 <script type="text/javascript">
     
         var baseurl = "https:\/\/aiot-ist.github.io\/\/zh-tw";
     
 </script>
-<script type="text/javascript" src="/js/search.js?1794373406"></script>
+<script type="text/javascript" src="/js/search.js?1795055175"></script>
 
     
   </div>
@@ -594,6 +594,15 @@
 
 <p>本頁說明如何在 NEON 相機上燒錄新的作業系統。</p>
 
+<ul>
+<li><a href="#step1">步驟 1：下載 image</a></li>
+<li><a href="#jnx-step2">步驟 2：燒錄 microSD 卡（僅 JNX）</a></li>
+<li><a href="#recovery">步驟 3：進入恢復模式</a></li>
+<li><a href="#flash-emmc">步驟 4：燒錄 eMMC</a></li>
+<li><a href="#jnx-restore-emmc">附錄：備份與還原 JNX eMMC</a></li>
+<li><a href="#module-id">附錄：用 lsusb ID 確認 Jetson 模組</a></li>
+</ul>
+
 <p><a id="neon-2000-jnx"></a><a id="neon-2000-ono"></a></p>
 
 <div class="cols">
@@ -620,7 +629,9 @@
 <p>需要準備：</p>
 
 <ul>
-<li>一台裝 Ubuntu 的電腦，用 microUSB 連接 NEON 進行燒錄</li>
+<li>一台裝 <strong>x86_64 Ubuntu</strong> 的實體電腦，用 microUSB 連接 NEON 進行燒錄</li>
+<li>JetPack 7.2.1：<strong>不能用 VirtualBox</strong>，會燒錄失敗</li>
+<li>JetPack 7.2.1：先在電腦上安裝燒錄工具：<code>sudo apt-get install xmlstarlet abootimg libxml2-utils zstd sshpass nfs-kernel-server</code></li>
 <li>microUSB 傳輸線</li>
 <li>短路帽（jumper）2 個，NEON 隨貨附</li>
 <li>僅 JNX：32GB 以上的 microSD 卡和讀卡機</li>
@@ -683,7 +694,12 @@
 
 <tbody>
 <tr>
-<td align="center"><strong>6.2</strong> (36.4.3)<br>最新版</td>
+<td align="center"><strong>7.2.1</strong> (39.2.1)<br>最新版</td>
+<td align="left"><a href="https://sftp.adlinktech.com/image/Neon-ONO/mfi_neon2000-ono_4.tar.gz">mfi_neon2000-ono_4</a><br>MD5: <code>95017912f93224c4ad0ab4a6a2d70552</code></td>
+</tr>
+
+<tr>
+<td align="center"><strong>6.2</strong> (36.4.3)</td>
 <td align="left"><a href="https://sftp.adlinktech.com/image/Neon-ONO/mfi_jetson-orin-nano-neon2000-ono_4-36.4.3-rel.1v3.0_release.tbz2">rel.1v3.0</a><br>MD5: <code>9cd28146af3d9c3b7eff096be710d719</code></td>
 </tr>
 
@@ -747,8 +763,9 @@
 
 <ol>
 <li>NEON 接上電源開機</li>
-<li>短路 <strong>pin 5 和 6</strong>（RECOVERY，綠框），<strong>這個短路帽一直插著</strong>，直到燒錄完成</li>
+<li>短路 <strong>pin 5 和 6</strong>（RECOVERY，綠框）</li>
 <li>短路 <strong>pin 3 和 4</strong>（RESET，橙框）約 2 秒，電源燈熄滅後拔掉這個短路帽，電源燈會再亮起</li>
+<li>拔掉 pin 5-6 的短路帽，NEON 會維持在恢復模式</li>
 <li>用 microUSB 線連接 NEON 和電腦</li>
 </ol>
 
@@ -814,7 +831,7 @@
 </tbody>
 </table></div>
 
-<div class="col ono"><div class="col-title">Neon-2000-ONO</div>解壓縮：<code>sudo tar -I lbzip2 -xf &lt;檔案&gt;</code></p>
+<div class="col ono"><div class="col-title">Neon-2000-ONO</div>解壓縮：<code>sudo tar -I lbzip2 -xf &lt;檔案&gt;</code>（6.2 / 6.1 / 5.1.2），<code>sudo tar xf &lt;檔案&gt;</code>（7.2.1）</p>
 
 <table>
 <thead>
@@ -828,6 +845,13 @@
 
 <tbody>
 <tr>
+<td align="center">7.2.1</td>
+<td align="left"><code>mfi_neon2000-ono_4</code></td>
+<td align="left"><code>sudo ./tools/kernel_flash/l4t_initrd_flash.sh --flash-only --massflash 15 jetson-orin-nano-neon2000 internal</code></td>
+<td align="left"><code>Flash is successful</code>（約 4 分鐘）</td>
+</tr>
+
+<tr>
 <td align="center">6.2 / 6.1 / 5.1.2</td>
 <td align="left"><code>mfi_jetson-orin-nano-neon2000-ono_4-&lt;L4T&gt;-rel.&lt;版本&gt;</code><br>（沒有 <code>_release</code> 字尾）</td>
 <td align="left"><code>sudo ./tools/kernel_flash/l4t_initrd_flash.sh --flash-only --massflash 15 --network usb0</code></td>
@@ -839,10 +863,12 @@
 </div>
 
 
-<p>完成後：關閉 NEON 電源，<strong>拔掉 pin 5-6 的短路帽</strong>，（JNX）確認已插入步驟 2 的 microSD 卡，再開機。
+<p>完成後：關閉 NEON 電源，確認 pin 5-6 的短路帽已拔掉，（JNX）確認已插入步驟 2 的 microSD 卡，再開機。
 確認版本：<code>head -n1 /etc/nv_tegra_release</code></p>
 
 <p>Jetson 燒錄的更多資訊：<a href="https://docs.nvidia.com/jetson/archives/r34.1/DeveloperGuide/text/SD/FlashingSupport.html">NVIDIA 文件</a></p>
+
+<p>燒錄失敗時：關閉 NEON 電源，重新進入恢復模式（步驟 3）後再燒錄。</p>
 
 <hr />
 
@@ -896,6 +922,14 @@ sudo umount mntTemp
 rmdir mntTemp
 </code></pre></li>
 </ul>
+
+<hr />
+
+<h2 id="module-id">附錄：用 lsusb ID 確認 Jetson 模組</h2>
+
+<p>NEON 進入恢復模式（步驟 3）後，在電腦上執行：<code>lsusb | grep 0955</code>。不同 Jetson 模組的 image 不能互用。來源：<a href="https://docs.nvidia.com/jetson/archives/r36.2/DeveloperGuide/IN/QuickStart.html#to-determine-whether-the-developer-kit-is-in-force-recovery-mode">NVIDIA Jetson Linux Quick Start</a></p>
+
+<table style="width:auto"><thead><tr><th style="text-align:left;font-size:13px;line-height:1.4;padding:4px 12px">ID</th><th style="text-align:left;font-size:13px;line-height:1.4;padding:4px 12px">Jetson 模組</th></tr></thead><tbody><tr><td style="text-align:left;font-size:13px;line-height:1.4;padding:4px 12px"><code>0955:7623</code></td><td style="text-align:left;font-size:13px;line-height:1.4;padding:4px 12px">Orin Nano 4GB（Neon-2000-ONO）</td></tr><tr><td style="text-align:left;font-size:13px;line-height:1.4;padding:4px 12px"><code>0955:7523</code></td><td style="text-align:left;font-size:13px;line-height:1.4;padding:4px 12px">Orin Nano 8GB</td></tr><tr><td style="text-align:left;font-size:13px;line-height:1.4;padding:4px 12px"><code>0955:7423</code></td><td style="text-align:left;font-size:13px;line-height:1.4;padding:4px 12px">Orin NX 8GB</td></tr><tr><td style="text-align:left;font-size:13px;line-height:1.4;padding:4px 12px"><code>0955:7323</code></td><td style="text-align:left;font-size:13px;line-height:1.4;padding:4px 12px">Orin NX 16GB</td></tr><tr><td style="text-align:left;font-size:13px;line-height:1.4;padding:4px 12px"><code>0955:7e19</code></td><td style="text-align:left;font-size:13px;line-height:1.4;padding:4px 12px">Xavier NX（Neon-2000-JNX）</td></tr><tr><td style="text-align:left;font-size:13px;line-height:1.4;padding:4px 12px"><code>0955:7020</code></td><td style="text-align:left;font-size:13px;line-height:1.4;padding:4px 12px">不在恢復模式，請重做步驟 3</td></tr></tbody></table>
 
 
 
@@ -1179,19 +1213,19 @@ rmdir mntTemp
     <div style="left: -1000px; overflow: scroll; position: absolute; top: -1000px; border: none; box-sizing: content-box; height: 200px; margin: 0px; padding: 0px; width: 200px;">
       <div style="border: none; box-sizing: content-box; height: 200px; margin: 0px; padding: 0px; width: 200px;"></div>
     </div>
-    <script src="/js/clipboard.min.js?1794373406"></script>
-    <script src="/js/perfect-scrollbar.min.js?1794373406"></script>
-    <script src="/js/perfect-scrollbar.jquery.min.js?1794373406"></script>
-    <script src="/js/jquery.sticky.js?1794373406"></script>
-    <script src="/js/featherlight.min.js?1794373406"></script>
-    <script src="/js/highlight.pack.js?1794373406"></script>
+    <script src="/js/clipboard.min.js?1795055175"></script>
+    <script src="/js/perfect-scrollbar.min.js?1795055175"></script>
+    <script src="/js/perfect-scrollbar.jquery.min.js?1795055175"></script>
+    <script src="/js/jquery.sticky.js?1795055175"></script>
+    <script src="/js/featherlight.min.js?1795055175"></script>
+    <script src="/js/highlight.pack.js?1795055175"></script>
     <script>hljs.initHighlightingOnLoad();</script>
-    <script src="/js/modernizr.custom-3.6.0.js?1794373406"></script>
-    <script src="/js/learn.js?1794373406"></script>
-    <script src="/js/hugo-learn.js?1794373406"></script>
+    <script src="/js/modernizr.custom-3.6.0.js?1795055175"></script>
+    <script src="/js/learn.js?1795055175"></script>
+    <script src="/js/hugo-learn.js?1795055175"></script>
 
-    <link href="/mermaid/mermaid.css?1794373406" rel="stylesheet" />
-    <script src="/mermaid/mermaid.js?1794373406"></script>
+    <link href="/mermaid/mermaid.css?1795055175" rel="stylesheet" />
+    <script src="/mermaid/mermaid.js?1795055175"></script>
     <script>
         mermaid.initialize({ startOnLoad: true });
     </script>
