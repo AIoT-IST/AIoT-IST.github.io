@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PCIe-CPL64V FPGA Firmware Update SOP</title>
+<style>
+:root{--red:#E3000F;--ink:#16181d;--mut:#6b727c;--line:#e4e7eb;--bg:#f4f6f8;--card:#fff;
+ --warn:#fff4d6;--warnl:#e0a400;--warni:#6b4a00;--code:#eef1f5}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:"Segoe UI","Microsoft JhengHei",-apple-system,sans-serif;font-size:17px;line-height:1.65}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header{background:var(--card);border-bottom:3px solid var(--red);padding:16px 0}
+.htop{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+h1{font-size:21px;font-weight:600}
+.tag{font-size:13px;color:var(--mut)}
+.lang{margin-left:auto;display:flex;gap:4px}
+.lang button{padding:5px 13px;border:1px solid var(--line);background:var(--card);border-radius:6px;cursor:pointer;font-size:13px;font-family:inherit;color:var(--mut);white-space:nowrap}
+.lang button.on{background:var(--red);border-color:var(--red);color:#fff}
+.summary{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--red);border-radius:0 8px 8px 0;padding:13px 18px;margin:20px 0 14px;font-size:16px}
+.grp{margin:26px 0 12px;font-size:18.5px;font-weight:600}
+.step{background:var(--card);border:1px solid var(--line);border-radius:9px;margin-bottom:16px;overflow:hidden}
+.step .hd{display:flex;gap:12px;padding:14px 18px;align-items:flex-start}
+.step .no{flex:none;width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;font-weight:600;display:flex;align-items:center;justify-content:center;font-size:15px}
+.step .tx{flex:1;min-width:0}
+.step .tx p+p{margin-top:4px;color:var(--mut);font-size:15px}
+.step img{display:block;max-width:100%;margin:0 auto 16px;border:1px solid var(--line);cursor:zoom-in}
+code{background:var(--code);padding:1px 6px;border-radius:4px;font-family:Consolas,monospace;font-size:14.5px;white-space:nowrap}
+code.lg{white-space:normal;word-break:break-all}
+.warn{background:var(--warn);border-left:4px solid var(--warnl);color:var(--warni);padding:10px 14px;border-radius:0 6px 6px 0;margin-top:8px;font-size:15.5px}
+footer{color:var(--mut);font-size:13px;text-align:center;padding:24px 0 40px}
+#zoom{display:none;position:fixed;inset:0;background:rgba(0,0,0,.8);align-items:center;justify-content:center;z-index:9;cursor:zoom-out}
+#zoom img{max-width:95vw;max-height:95vh}
+[data-l]{display:none}
+body.en [data-l="en"],body.zh [data-l="zh"]{display:revert}
+</style>
+</head>
+<body class="en">
+<header><div class="wrap htop">
+ <h1>PCIe-CPL64V FPGA Firmware Update SOP</h1>
+ <span class="tag">FirmwareUpdate.exe 2.0.0.1029 · AVS SDK 2.5.0.1211</span>
+ <div class="lang"><button data-set="en" class="on">English</button><button data-set="zh">中文</button></div>
+</div></header>
+
+<main class="wrap">
+<div class="summary">
+ <span data-l="en">Update the FPGA of one PCIe-CPL64V card with FirmwareUpdate.exe, then cold start the PC. Recorded on a lab PC with two PCIe-CPL64V Full cards on 2026-12-23; card index 0 was updated from 20260922_1200 to cpl64v_top_20261215_00001400_A2_working.bin.</span>
+ <span data-l="zh">用 FirmwareUpdate.exe 更新一張 PCIe-CPL64V 的 FPGA，然後冷開機。本 SOP 於 2026-12-23 在一台裝兩張 PCIe-CPL64V Full 的實驗機錄製，把 card index 0 從 20260922_1200 更新為 cpl64v_top_20261215_00001400_A2_working.bin。</span>
+</div>
+
+<div class="grp"><span data-l="en">Preparation</span><span data-l="zh">準備</span></div>
+<div class="step"><div class="hd"><div class="no">1</div><div class="tx">
+ <p data-l="en">Copy the firmware <code>.bin</code> to a short path, for example <code class="lg">C:\FPGA_20261215\</code>. Run <code class="lg">C:\Program Files\ADLINK\AVS\FirmwareTool\FirmwareUpdate.exe</code>.</p>
+ <p data-l="zh">把 FPGA 的 <code>.bin</code> 放在好找的短路徑，例如 <code class="lg">C:\FPGA_20261215\</code>。執行 <code class="lg">C:\Program Files\ADLINK\AVS\FirmwareTool\FirmwareUpdate.exe</code>。</p>
+</div></div><img src="https://cdn.jsdelivr.net/gh/Darren-adlink/9908@main/FPGA-Update-s1_open.png" alt="Firmware Update Tool opened"></div>
+
+<div class="grp"><span data-l="en">Select the card</span><span data-l="zh">選擇卡片</span></div>
+<div class="step"><div class="hd"><div class="no">2</div><div class="tx">
+ <p data-l="en">Click <b>Scan Device</b>. Every PCIe-CPL64V in the PC is listed under <b>PCIe Devices</b> with its index.</p>
+ <p data-l="zh">按 <b>Scan Device</b>。電腦裡每一張 PCIe-CPL64V 都會列在 <b>PCIe Devices</b> 底下，並標出 index。</p>
+</div></div><img src="https://cdn.jsdelivr.net/gh/Darren-adlink/9908@main/FPGA-Update-s2_scan.png" alt="Scan Device result"></div>
+
+<div class="step"><div class="hd"><div class="no">3</div><div class="tx">
+ <p data-l="en">Click the card to update, here <b>PCIe-CPL64V Full index: 0</b>. Message Logs shows its current FPGA version (here <code>20260922_1200</code>). <b>Select the *.bin</b> becomes active.</p>
+ <p data-l="zh">點要更新的卡片，這裡是 <b>PCIe-CPL64V Full index: 0</b>。Message Logs 會顯示它目前的 FPGA 版本（這裡是 <code>20260922_1200</code>），<b>Select the *.bin</b> 按鈕變成可按。</p>
+</div></div><img src="https://cdn.jsdelivr.net/gh/Darren-adlink/9908@main/FPGA-Update-s3_select.png" alt="Card index 0 selected"></div>
+
+<div class="grp"><span data-l="en">Load the firmware</span><span data-l="zh">載入燒錄檔</span></div>
+<div class="step"><div class="hd"><div class="no">4</div><div class="tx">
+ <p data-l="en">Click <b>Select the *.bin</b>. In <b>Open File</b>, type the full path of the <code>.bin</code> in <b>File name</b> and click <b>Open</b>.</p>
+ <p data-l="zh">按 <b>Select the *.bin</b>。在 <b>Open File</b> 的「檔案名稱」輸入 <code>.bin</code> 的完整路徑，按「開啟」。</p>
+</div></div><img src="https://cdn.jsdelivr.net/gh/Darren-adlink/9908@main/FPGA-Update-s4_file.png" alt="Open File dialog with the bin path"></div>
+
+<div class="step"><div class="hd"><div class="no">5</div><div class="tx">
+ <p data-l="en">Check the path in <b>Confirm File</b> and click <b>OK</b>. Programming starts immediately.</p>
+ <p data-l="zh">在 <b>Confirm File</b> 確認路徑，按 <b>OK</b>，馬上開始燒錄。</p>
+</div></div><img src="https://cdn.jsdelivr.net/gh/Darren-adlink/9908@main/FPGA-Update-s5_confirm.png" alt="Confirm File dialog"></div>
+
+<div class="grp"><span data-l="en">Program and cold start</span><span data-l="zh">燒錄與冷開機</span></div>
+<div class="step"><div class="hd"><div class="no">6</div><div class="tx">
+ <p data-l="en">The progress bar and Message Logs (<code>Write 10000</code> … <code>Write 2e0000</code>) advance.</p>
+ <p data-l="zh">進度條和 Message Logs（<code>Write 10000</code> … <code>Write 2e0000</code>）持續前進。</p>
+ <div class="warn"><span data-l="en">Do not close the tool or power off the PC while it runs.</span><span data-l="zh">燒錄中不可關閉工具或關機。</span></div>
+</div></div><img src="https://cdn.jsdelivr.net/gh/Darren-adlink/9908@main/FPGA-Update-s6_progress.png" alt="Programming in progress"></div>
+
+<div class="step"><div class="hd"><div class="no">7</div><div class="tx">
+ <p data-l="en">Wait for 100% and the last log line <code class="lg">Write complete. Please shutdown (Cold start) your system!</code> (the 3,145,728-byte .bin took about 10 s on the lab PC).</p>
+ <p data-l="zh">等到 100%，最後一行出現 <code class="lg">Write complete. Please shutdown (Cold start) your system!</code>（實驗機上 3,145,728 bytes 的 .bin 約 10 秒寫完）。</p>
+ <p data-l="en">Update one card at a time. For another card, select its index after <code>Write complete</code> and repeat steps 3–7.</p>
+ <p data-l="zh">一次只燒一張卡。要燒下一張，等出現 <code>Write complete</code> 後再點下一個 index，重複步驟 3–7。</p>
+</div></div><img src="https://cdn.jsdelivr.net/gh/Darren-adlink/9908@main/FPGA-Update-s7_complete.png" alt="Write complete"></div>
+
+<div class="step"><div class="hd"><div class="no">8</div><div class="tx">
+ <p data-l="en"><b>Shut down the PC, remove AC power, then power on again (cold start).</b></p>
+ <p data-l="zh"><b>關機、拔掉 AC 電源，再開機（冷開機）。</b></p>
+ <div class="warn"><span data-l="en">A warm reboot is not enough: the card loads the new FPGA image only after a cold start.</span><span data-l="zh">只重開機（warm reboot）不夠：卡片要冷開機才會載入新的 FPGA。</span></div>
+</div></div></div>
+
+<div class="step"><div class="hd"><div class="no">9</div><div class="tx">
+ <p data-l="en">Verify: open FirmwareUpdate.exe, click <b>Scan Device</b>, select the card. Message Logs must show the new version, here <code>Firmware Version: 20261215_1400</code> for index 0.</p>
+ <p data-l="zh">確認：開 FirmwareUpdate.exe，按 <b>Scan Device</b>，點卡片，Message Logs 要顯示新版本，這裡 index 0 是 <code>Firmware Version: 20261215_1400</code>。</p>
+ <p data-l="en">A card you did not program keeps its old version (here index 1 still reads <code>20260922_1200</code>).</p>
+ <p data-l="zh">沒燒的卡維持舊版本（這裡 index 1 仍是 <code>20260922_1200</code>）。</p>
+</div></div><img src="https://cdn.jsdelivr.net/gh/Darren-adlink/9908@main/FPGA-Update-s9_verify.png" alt="Index 0 reads 20261215_1400 after cold start"></div>
+</main>
+<footer>PCIe-CPL64V FPGA update · ADLINK Application Engineering · 2026-12-23</footer>
+<div id="zoom"><img alt=""></div>
+<script>
+document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{
+ document.body.className=b.dataset.set;
+ document.querySelectorAll('.lang button').forEach(x=>x.classList.toggle('on',x===b));});
+const z=document.getElementById('zoom');
+document.querySelectorAll('.step img').forEach(i=>i.onclick=()=>{z.firstElementChild.src=i.src;z.style.display='flex';});
+z.onclick=()=>z.style.display='none';
+</script>
+</body>
+</html>
