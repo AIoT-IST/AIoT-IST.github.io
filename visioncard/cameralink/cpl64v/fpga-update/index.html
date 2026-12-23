@@ -28,6 +28,9 @@ h1{font-size:21px;font-weight:600}
 code{background:var(--code);padding:1px 6px;border-radius:4px;font-family:Consolas,monospace;font-size:14.5px;white-space:nowrap}
 code.lg{white-space:normal;word-break:break-all}
 .warn{background:var(--warn);border-left:4px solid var(--warnl);color:var(--warni);padding:10px 14px;border-radius:0 6px 6px 0;margin-top:8px;font-size:15.5px}
+.back{display:inline-block;font-size:14px;color:var(--red);text-decoration:none;margin-bottom:6px;white-space:nowrap}
+.back:hover{text-decoration:underline}
+footer .back{margin:0 0 8px}
 footer{color:var(--mut);font-size:13px;text-align:center;padding:24px 0 40px}
 #zoom{display:none;position:fixed;inset:0;background:rgba(0,0,0,.8);align-items:center;justify-content:center;z-index:9;cursor:zoom-out}
 #zoom img{max-width:95vw;max-height:95vh}
@@ -36,7 +39,7 @@ body.en [data-l="en"],body.zh [data-l="zh"]{display:revert}
 </style>
 </head>
 <body class="en">
-<header><div class="wrap htop">
+<header><div class="wrap"><a class="back" href="https://aiot-ist.github.io/visioncard/cameralink/cpl64v/"><span data-l="en">&larr; PCIe-CPL64V Series</span><span data-l="zh">&larr; 回 PCIe-CPL64V 系列頁</span></a></div><div class="wrap htop">
  <h1>PCIe-CPL64V FPGA Firmware Update SOP</h1>
  <span class="tag">FirmwareUpdate.exe 2.0.0.1029 · AVS SDK 2.5.0.1211</span>
  <div class="lang"><button data-set="en" class="on">English</button><button data-set="zh">中文</button></div>
@@ -103,7 +106,7 @@ body.en [data-l="en"],body.zh [data-l="zh"]{display:revert}
  <p data-l="zh">沒燒的卡維持舊版本（這裡 index 1 仍是 <code>20260922_1200</code>）。</p>
 </div></div><img src="https://cdn.jsdelivr.net/gh/Darren-adlink/9908@main/FPGA-Update-s9_verify.png" alt="Index 0 reads 20261215_1400 after cold start"></div>
 </main>
-<footer>PCIe-CPL64V FPGA update · ADLINK Application Engineering · 2026-12-23</footer>
+<footer><a class="back" href="https://aiot-ist.github.io/visioncard/cameralink/cpl64v/"><span data-l="en">&larr; PCIe-CPL64V Series</span><span data-l="zh">&larr; 回 PCIe-CPL64V 系列頁</span></a><br>PCIe-CPL64V FPGA update · ADLINK Application Engineering · 2026-12-23</footer>
 <div id="zoom"><img alt=""></div>
 <script>
 document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{
