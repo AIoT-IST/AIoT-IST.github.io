@@ -31,6 +31,8 @@ code.lg{white-space:normal;word-break:break-all}
 .back{display:inline-block;font-size:14px;color:var(--red);text-decoration:none;margin-bottom:6px;white-space:nowrap}
 .back:hover{text-decoration:underline}
 footer .back{margin:0 0 8px}
+.vers{background:var(--card);border:1px solid var(--line);border-radius:9px;padding:12px 18px 12px 38px;font-family:Consolas,monospace;font-size:15px}
+.vers a{color:var(--red)}
 footer{color:var(--mut);font-size:13px;text-align:center;padding:24px 0 40px}
 #zoom{display:none;position:fixed;inset:0;background:rgba(0,0,0,.8);align-items:center;justify-content:center;z-index:9;cursor:zoom-out}
 #zoom img{max-width:95vw;max-height:95vh}
@@ -50,6 +52,9 @@ body.en [data-l="en"],body.zh [data-l="zh"]{display:revert}
  <span data-l="en">Update the FPGA of one PCIe-CPL64V card with FirmwareUpdate.exe, then cold start the PC. Recorded on a lab PC with two PCIe-CPL64V Full cards on 2026-12-23; card index 0 was updated from 20260922_1200 to cpl64v_top_20261215_00001400_A2_working.bin.</span>
  <span data-l="zh">用 FirmwareUpdate.exe 更新一張 PCIe-CPL64V 的 FPGA，然後冷開機。本 SOP 於 2026-12-23 在一台裝兩張 PCIe-CPL64V Full 的實驗機錄製，把 card index 0 從 20260922_1200 更新為 cpl64v_top_20261215_00001400_A2_working.bin。</span>
 </div>
+
+<div class="grp"><span data-l="en">FPGA .bin versions</span><span data-l="zh">FPGA .bin 版本</span></div>
+<ul class="vers"><li><a href="https://training-portal-718.pages.dev/fpga-versions/#v20261215_1400" target="_blank" rel="noopener">cpl64v_top_20261215_00001400_A2_working</a></li><li><a href="https://training-portal-718.pages.dev/fpga-versions/#v20261027_1200" target="_blank" rel="noopener">cpl64v_top_20261027_00001200_A2_working</a></li><li><a href="https://training-portal-718.pages.dev/fpga-versions/#v20260922_1200" target="_blank" rel="noopener">cpl64v_top_20260922_00001200_A2_working</a></li><li><a href="https://training-portal-718.pages.dev/fpga-versions/#v20260818_1000" target="_blank" rel="noopener">cpl64v_top_20260818_00001000_A2_working</a></li></ul>
 
 <div class="grp"><span data-l="en">Preparation</span><span data-l="zh">準備</span></div>
 <div class="step"><div class="hd"><div class="no">1</div><div class="tx">
