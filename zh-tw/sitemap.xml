@@ -101,6 +101,90 @@
   </url>
   
   <url>
+    <loc>https://aiot-ist.github.io/zh-tw/visioncard/gigevision/gie7/</loc>
+    <xhtml:link
+                rel="alternate"
+                hreflang="en"
+                href="https://aiot-ist.github.io/visioncard/gigevision/gie7/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="zh-tw"
+                href="https://aiot-ist.github.io/zh-tw/visioncard/gigevision/gie7/"
+                />
+  </url>
+  
+  <url>
+    <loc>https://aiot-ist.github.io/zh-tw/visioncard/gigevision/gie7/specifications/</loc>
+    <xhtml:link
+                rel="alternate"
+                hreflang="en"
+                href="https://aiot-ist.github.io/visioncard/gigevision/gie7/specifications/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="zh-tw"
+                href="https://aiot-ist.github.io/zh-tw/visioncard/gigevision/gie7/specifications/"
+                />
+  </url>
+  
+  <url>
+    <loc>https://aiot-ist.github.io/zh-tw/visioncard/gigevision/gie7/powerbudget/</loc>
+    <xhtml:link
+                rel="alternate"
+                hreflang="en"
+                href="https://aiot-ist.github.io/visioncard/gigevision/gie7/powerbudget/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="zh-tw"
+                href="https://aiot-ist.github.io/zh-tw/visioncard/gigevision/gie7/powerbudget/"
+                />
+  </url>
+  
+  <url>
+    <loc>https://aiot-ist.github.io/zh-tw/visioncard/gigevision/gie7/tools/</loc>
+    <xhtml:link
+                rel="alternate"
+                hreflang="en"
+                href="https://aiot-ist.github.io/visioncard/gigevision/gie7/tools/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="zh-tw"
+                href="https://aiot-ist.github.io/zh-tw/visioncard/gigevision/gie7/tools/"
+                />
+  </url>
+  
+  <url>
+    <loc>https://aiot-ist.github.io/zh-tw/visioncard/gigevision/gie7/software/</loc>
+    <xhtml:link
+                rel="alternate"
+                hreflang="en"
+                href="https://aiot-ist.github.io/visioncard/gigevision/gie7/software/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="zh-tw"
+                href="https://aiot-ist.github.io/zh-tw/visioncard/gigevision/gie7/software/"
+                />
+  </url>
+  
+  <url>
+    <loc>https://aiot-ist.github.io/zh-tw/visioncard/gigevision/gie7/faq/</loc>
+    <xhtml:link
+                rel="alternate"
+                hreflang="en"
+                href="https://aiot-ist.github.io/visioncard/gigevision/gie7/faq/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="zh-tw"
+                href="https://aiot-ist.github.io/zh-tw/visioncard/gigevision/gie7/faq/"
+                />
+  </url>
+  
+  <url>
     <loc>https://aiot-ist.github.io/zh-tw/euresys-grab-card/cxp-for-camera-triggering-with-encoder/</loc>
     <xhtml:link
                 rel="alternate"
@@ -223,6 +307,20 @@
                 rel="alternate"
                 hreflang="zh-tw"
                 href="https://aiot-ist.github.io/zh-tw/tags/"
+                />
+  </url>
+  
+  <url>
+    <loc>https://aiot-ist.github.io/zh-tw/visioncard/</loc>
+    <xhtml:link
+                rel="alternate"
+                hreflang="en"
+                href="https://aiot-ist.github.io/visioncard/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="zh-tw"
+                href="https://aiot-ist.github.io/zh-tw/visioncard/"
                 />
   </url>
   

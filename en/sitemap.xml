@@ -150,10 +150,34 @@
   
   <url>
     <loc>https://aiot-ist.github.io/visioncard/gigevision/gie7/</loc>
+    <xhtml:link
+                rel="alternate"
+                hreflang="zh-tw"
+                href="https://aiot-ist.github.io/zh-tw/visioncard/gigevision/gie7/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="en"
+                href="https://aiot-ist.github.io/visioncard/gigevision/gie7/"
+                />
   </url>
   
   <url>
     <loc>https://aiot-ist.github.io/eos-iseries/gettingstart/</loc>
+  </url>
+  
+  <url>
+    <loc>https://aiot-ist.github.io/visioncard/gigevision/gie7/specifications/</loc>
+    <xhtml:link
+                rel="alternate"
+                hreflang="zh-tw"
+                href="https://aiot-ist.github.io/zh-tw/visioncard/gigevision/gie7/specifications/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="en"
+                href="https://aiot-ist.github.io/visioncard/gigevision/gie7/specifications/"
+                />
   </url>
   
   <url>
@@ -162,6 +186,58 @@
   
   <url>
     <loc>https://aiot-ist.github.io/visioncard/gigevision/gie7/powerbudget/</loc>
+    <xhtml:link
+                rel="alternate"
+                hreflang="zh-tw"
+                href="https://aiot-ist.github.io/zh-tw/visioncard/gigevision/gie7/powerbudget/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="en"
+                href="https://aiot-ist.github.io/visioncard/gigevision/gie7/powerbudget/"
+                />
+  </url>
+  
+  <url>
+    <loc>https://aiot-ist.github.io/visioncard/gigevision/gie7/tools/</loc>
+    <xhtml:link
+                rel="alternate"
+                hreflang="zh-tw"
+                href="https://aiot-ist.github.io/zh-tw/visioncard/gigevision/gie7/tools/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="en"
+                href="https://aiot-ist.github.io/visioncard/gigevision/gie7/tools/"
+                />
+  </url>
+  
+  <url>
+    <loc>https://aiot-ist.github.io/visioncard/gigevision/gie7/software/</loc>
+    <xhtml:link
+                rel="alternate"
+                hreflang="zh-tw"
+                href="https://aiot-ist.github.io/zh-tw/visioncard/gigevision/gie7/software/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="en"
+                href="https://aiot-ist.github.io/visioncard/gigevision/gie7/software/"
+                />
+  </url>
+  
+  <url>
+    <loc>https://aiot-ist.github.io/visioncard/gigevision/gie7/faq/</loc>
+    <xhtml:link
+                rel="alternate"
+                hreflang="zh-tw"
+                href="https://aiot-ist.github.io/zh-tw/visioncard/gigevision/gie7/faq/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="en"
+                href="https://aiot-ist.github.io/visioncard/gigevision/gie7/faq/"
+                />
   </url>
   
   <url>
@@ -394,6 +470,16 @@
   
   <url>
     <loc>https://aiot-ist.github.io/visioncard/</loc>
+    <xhtml:link
+                rel="alternate"
+                hreflang="zh-tw"
+                href="https://aiot-ist.github.io/zh-tw/visioncard/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="en"
+                href="https://aiot-ist.github.io/visioncard/"
+                />
   </url>
   
   <url>

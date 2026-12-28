@@ -1,0 +1,1450 @@
+<!DOCTYPE html>
+<html lang="zh-tw" class="js csstransforms3d">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="generator" content="Hugo 0.58.2" />
+    <meta name="description" content="">
+
+
+    <link rel="icon" href="/images/favicon.png" type="image/png">
+
+    <title>SDK 與作業系統支援 :: Connected Factory</title>
+    <link rel="stylesheet" href="/css/custom-table.css">
+
+    
+    <link href="/css/nucleus.css?1798425075" rel="stylesheet">
+    <link href="/css/fontawesome-all.min.css?1798425075" rel="stylesheet">
+    <link href="/css/hybrid.css?1798425075" rel="stylesheet">
+    <link href="/css/featherlight.min.css?1798425075" rel="stylesheet">
+    <link href="/css/perfect-scrollbar.min.css?1798425075" rel="stylesheet">
+    <link href="/css/auto-complete.css?1798425075" rel="stylesheet">
+    <link href="/css/atom-one-dark-reasonable.css?1798425075" rel="stylesheet">
+    <link href="/css/theme.css?1798425075" rel="stylesheet">
+    <link href="/css/hugo-theme.css?1798425075" rel="stylesheet">
+    
+
+    <script src="/js/jquery-3.3.1.min.js?1798425075"></script>
+
+    <style>
+      :root #header + #content > #left > #rlblock_left{
+          display:none !important;
+      }
+      
+        :not(pre) > code + span.copy-to-clipboard {
+            display: none;
+        }
+      
+    </style>
+    
+
+
+
+
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"SDK 與作業系統支援","inLanguage":"zh-tw","isPartOf":{"@type":"WebSite","name":"Connected Factory","url":"https://aiot-ist.github.io/"},"publisher":{"@type":"Organization","name":"ADLINK Technology"},"url":"https://aiot-ist.github.io/zh-tw/visioncard/gigevision/gie7/software/"}</script>
+
+
+    
+    
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-KZXVWNR8SN"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-KZXVWNR8SN');
+    </script>
+
+  </head>
+  <body class="" data-url="/zh-tw/visioncard/gigevision/gie7/software/">
+    <nav id="sidebar" class="">
+
+
+
+  <div id="header-wrapper">
+    <div id="header">
+      <a id="logo" href="https://aiot-ist.github.io/">
+  IST Connected Factory
+</a>
+
+    </div>
+    
+        <div class="searchbox">
+    <label for="search-by"><i class="fas fa-search"></i></label>
+    <input data-search-input id="search-by" type="search" placeholder="Search...">
+    <span data-search-clear=""><i class="fas fa-times"></i></span>
+</div>
+
+<script type="text/javascript" src="/js/lunr.min.js?1798425075"></script>
+<script type="text/javascript" src="/js/auto-complete.js?1798425075"></script>
+<script type="text/javascript">
+    
+        var baseurl = "https:\/\/aiot-ist.github.io\/\/zh-tw";
+    
+</script>
+<script type="text/javascript" src="/js/search.js?1798425075"></script>
+
+    
+  </div>
+
+    <div class="highlightable">
+    <ul class="topics">
+
+        
+          
+          
+
+
+ 
+  
+    
+    <li data-nav-id="/zh-tw/supercat/" title="SuperCAT" class="dd-item 
+        
+        
+        
+        ">
+      <a href="/zh-tw/supercat/">
+          SuperCAT
+          
+      </a>
+      
+      
+        <ul>
+          
+          
+            
+          
+          
+          
+        
+          
+            
+            
+
+
+ 
+  
+    
+    <li data-nav-id="/zh-tw/supercat/bus-setup-scan-esi/" title="匯流排建置 — 掃描、ESI 與識別" class="dd-item 
+        
+        
+        
+        ">
+      <a href="/zh-tw/supercat/bus-setup-scan-esi/">
+          匯流排建置 — 掃描、ESI 與識別
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+            
+          
+            
+            
+
+
+ 
+  
+    
+    <li data-nav-id="/zh-tw/supercat/esi-download-links/" title="ESI 下載來源" class="dd-item 
+        
+        
+        
+        ">
+      <a href="/zh-tw/supercat/esi-download-links/">
+          ESI 下載來源
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+            
+          
+            
+            
+
+
+ 
+  
+    
+    <li data-nav-id="/zh-tw/supercat/how-to/" title="操作指南" class="dd-item 
+        
+        
+        
+        ">
+      <a href="/zh-tw/supercat/how-to/">
+          操作指南
+          
+      </a>
+      
+      
+        <ul>
+          
+          
+            
+          
+          
+          
+        
+          
+            
+            
+
+
+ 
+  
+    
+    <li data-nav-id="/zh-tw/supercat/how-to/external-io-homing/" title="讀取外部 IO 與尋原點" class="dd-item 
+        
+        
+        
+        ">
+      <a href="/zh-tw/supercat/how-to/external-io-homing/">
+          讀取外部 IO 與尋原點
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+            
+          
+        
+        </ul>
+              
+    </li>
+  
+ 
+
+            
+          
+            
+            
+
+
+ 
+  
+    
+    <li data-nav-id="/zh-tw/supercat/troubleshooting/" title="疑難排解" class="dd-item 
+        
+        
+        
+        ">
+      <a href="/zh-tw/supercat/troubleshooting/">
+          疑難排解
+          
+      </a>
+      
+      
+        <ul>
+          
+          
+            
+          
+          
+          
+        
+          
+            
+            
+
+
+ 
+  
+    
+    <li data-nav-id="/zh-tw/supercat/troubleshooting/pcie-bus/" title="PCIe Bus 偏移導致通訊斷線" class="dd-item 
+        
+        
+        
+        ">
+      <a href="/zh-tw/supercat/troubleshooting/pcie-bus/">
+          PCIe Bus 偏移導致通訊斷線
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+            
+          
+        
+        </ul>
+              
+    </li>
+  
+ 
+
+            
+          
+        
+        </ul>
+              
+    </li>
+  
+ 
+
+          
+          
+
+
+ 
+  
+    
+    <li data-nav-id="/zh-tw/euresys-grab-card/" title="Euresys-Grab-cards" class="dd-item 
+        
+        
+        
+        ">
+      <a href="/zh-tw/euresys-grab-card/">
+          Euresys-Grab-cards
+          
+      </a>
+      
+      
+        <ul>
+          
+          
+            
+          
+          
+          
+        
+          
+            
+            
+
+
+ 
+  
+    
+    <li data-nav-id="/zh-tw/euresys-grab-card/cxp-for-camera-triggering-with-encoder/" title="使用 Euresys Coaxlink 搭配端子板進行相機觸發" class="dd-item 
+        
+        
+        
+        ">
+      <a href="/zh-tw/euresys-grab-card/cxp-for-camera-triggering-with-encoder/">
+          使用 Euresys Coaxlink 搭配端子板進行相機觸發
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+            
+          
+        
+        </ul>
+              
+    </li>
+  
+ 
+
+          
+          
+
+
+ 
+  
+    
+    <li data-nav-id="/zh-tw/neon/" title="NEONs" class="dd-item 
+        
+        
+        
+        ">
+      <a href="/zh-tw/neon/">
+          NEONs
+          
+      </a>
+      
+      
+        <ul>
+          
+          
+            
+          
+          
+          
+        
+          
+            
+            
+
+
+ 
+  
+    
+    <li data-nav-id="/zh-tw/neon/howtoflashimage/" title="如何燒錄 image？" class="dd-item 
+        
+        
+        
+        ">
+      <a href="/zh-tw/neon/howtoflashimage/">
+          如何燒錄 image？
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+            
+          
+            
+            
+
+
+ 
+  
+    
+    <li data-nav-id="/zh-tw/neon/howtocheckbootdevice/" title="如何確認開機裝置（eMMC 或 microSD）？" class="dd-item 
+        
+        
+        
+        ">
+      <a href="/zh-tw/neon/howtocheckbootdevice/">
+          如何確認開機裝置（eMMC 或 microSD）？
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+            
+          
+            
+            
+
+
+ 
+  
+    
+    <li data-nav-id="/zh-tw/neon/jetpacksupport/" title="JetPack 支援版本" class="dd-item 
+        
+        
+        
+        ">
+      <a href="/zh-tw/neon/jetpacksupport/">
+          JetPack 支援版本
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+            
+          
+        
+        </ul>
+              
+    </li>
+  
+ 
+
+          
+          
+
+
+ 
+  
+    
+    <li data-nav-id="/zh-tw/visioncard/" title="VisionCards" class="dd-item 
+        parent
+        
+        
+        ">
+      <a href="/zh-tw/visioncard/">
+          VisionCards
+          
+      </a>
+      
+      
+        <ul>
+          
+          
+            
+          
+          
+          
+        
+          
+            
+            
+
+
+ 
+  
+    
+    <li data-nav-id="/zh-tw/visioncard/gigevision/gie7/" title="PCIe-GIE7x 系列" class="dd-item 
+        parent
+        
+        
+        ">
+      <a href="/zh-tw/visioncard/gigevision/gie7/">
+          PCIe-GIE7x 系列
+          
+      </a>
+      
+      
+        <ul>
+          
+          
+            
+          
+          
+          
+        
+          
+            
+            
+
+
+ 
+  
+    
+    <li data-nav-id="/zh-tw/visioncard/gigevision/gie7/specifications/" title="規格重點" class="dd-item 
+        
+        
+        
+        ">
+      <a href="/zh-tw/visioncard/gigevision/gie7/specifications/">
+          規格重點
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+            
+          
+            
+            
+
+
+ 
+  
+    
+    <li data-nav-id="/zh-tw/visioncard/gigevision/gie7/powerbudget/" title="PoE 供電與預算模式" class="dd-item 
+        
+        
+        
+        ">
+      <a href="/zh-tw/visioncard/gigevision/gie7/powerbudget/">
+          PoE 供電與預算模式
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+            
+          
+            
+            
+
+
+ 
+  
+    
+    <li data-nav-id="/zh-tw/visioncard/gigevision/gie7/tools/" title="設定工具與 API" class="dd-item 
+        
+        
+        
+        ">
+      <a href="/zh-tw/visioncard/gigevision/gie7/tools/">
+          設定工具與 API
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+            
+          
+            
+            
+
+
+ 
+  
+    
+    <li data-nav-id="/zh-tw/visioncard/gigevision/gie7/software/" title="SDK 與作業系統支援" class="dd-item 
+        parent
+        active
+        
+        ">
+      <a href="/zh-tw/visioncard/gigevision/gie7/software/">
+          SDK 與作業系統支援
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+            
+          
+            
+            
+
+
+ 
+  
+    
+    <li data-nav-id="/zh-tw/visioncard/gigevision/gie7/faq/" title="常見問題" class="dd-item 
+        
+        
+        
+        ">
+      <a href="/zh-tw/visioncard/gigevision/gie7/faq/">
+          常見問題
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+            
+          
+        
+        </ul>
+              
+    </li>
+  
+ 
+
+            
+          
+        
+        </ul>
+              
+    </li>
+  
+ 
+
+          
+         
+    </ul>
+
+    
+    
+
+    
+    <section id="prefooter">
+      <hr/>
+      <ul>
+      
+        <li>
+          <a class="padding">
+            <i class="fas fa-language fa-fw"></i>
+          <div class="select-style">
+            <select id="select-language" onchange="location = this.value;">
+          
+          
+          
+              
+              
+              
+                  
+              
+                  
+              
+              
+                <option value="https://aiot-ist.github.io/visioncard/gigevision/gie7/software/">English</option>
+              
+          
+              
+              
+              
+                  
+              
+                  
+              
+              
+                <option value="https://aiot-ist.github.io/zh-tw/visioncard/gigevision/gie7/software/" selected>繁體中文</option>
+              
+          
+        </select>
+        <svg version="1.1" id="Capa_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px"
+          width="255px" height="255px" viewBox="0 0 255 255" style="enable-background:new 0 0 255 255;" xml:space="preserve">
+          <g>
+            <g id="arrow-drop-down">
+              <polygon points="0,63.75 127.5,191.25 255,63.75 		" />
+            </g>
+          </g>
+        </svg>
+        </div>
+        </a>
+        </li>
+      
+      
+      
+      </ul>
+    </section>
+    
+    <section id="footer">
+      <p>Built with <a href="http://gohugo.io/">Hugo</a> and <a href="https://github.com/matcornic/hugo-theme-learn">learn theme</a></p>
+<p>Copyright 2020, <a href="https://www.adlinktech.com">ADLINK IST Connected Factory</a></p>
+
+    </section>
+  </div>
+</nav>
+
+
+
+
+
+        <section id="body">
+        <div id="overlay"></div>
+        <div class="padding highlightable">
+              
+              <div>
+                <div id="top-bar">
+                
+                
+                <div id="breadcrumbs" itemscope="" itemtype="http://data-vocabulary.org/Breadcrumb">
+                    <span id="sidebar-toggle-span">
+                        <a href="#" id="sidebar-toggle" data-sidebar-toggle="">
+                          <i class="fas fa-bars"></i>
+                        </a>
+                    </span>
+                  
+                  <span class="links">
+                 
+                 
+                    
+          
+          
+            
+            
+          
+          
+            
+            
+          
+          
+            
+            
+          
+          
+            <a href='/zh-tw/'>Connected Factory</a> > <a href='/zh-tw/visioncard/'>VisionCards</a> > <a href='/zh-tw/visioncard/gigevision/gie7/'>PCIe-GIE7x 系列</a> > SDK 與作業系統支援
+          
+         
+          
+         
+          
+         
+          
+        
+                 
+                  </span>
+                </div>
+                
+              </div>
+            </div>
+            
+        <div id="head-tags">
+        
+        </div>
+        
+        <div id="body-inner">
+          
+            <h1>
+              
+              SDK 與作業系統支援
+            </h1>
+          
+
+        
+
+
+
+
+	
+
+
+<style>
+#body-inner .tablefix-wrap { overflow-x: auto; margin: 1rem 0; }
+#body-inner .tablefix-wrap table { margin: 0; }
+#body-inner td.tf-short, #body-inner th.tf-short { white-space: nowrap; }
+#body-inner td code { white-space: nowrap !important; word-break: keep-all !important; }
+@media (max-width: 1024px) { #body-inner h1 { font-size: 2.2rem; } }
+@media (max-width: 480px) { #body-inner h1 { font-size: 1.6rem; } #body-inner h2 { font-size: 1.4rem; } }
+</style>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  document.querySelectorAll("#body-inner table").forEach(function (t) {
+    if (!t.parentNode.classList.contains("tablefix-wrap")) {
+      var w = document.createElement("div"); w.className = "tablefix-wrap";
+      t.parentNode.insertBefore(w, t); w.appendChild(t);
+    }
+    t.querySelectorAll("td, th").forEach(function (c) {
+      if (c.textContent.trim().length <= 14) c.classList.add("tf-short");
+    });
+  });
+});
+</script>
+
+
+<p>PCIe-GIE7xP 系列在<a href="https://www.adlinktech.com/Products/DownloadSoftwareDriver.aspx?lang=en&amp;pdNo=1727&amp;MainCategory=Frame_Grabbers.aspx&amp;kind=DR">官網下載頁</a>上的檔案，作業系統下拉選單每一項都切換確認過。</p>
+
+<h2 id="downloads">各作業系統的下載檔</h2>
+
+<table>
+<thead>
+<tr>
+<th>作業系統（下拉選單）</th>
+<th align="center">位元</th>
+<th>下載頁上的檔名</th>
+<th align="center">版本</th>
+<th align="right">大小</th>
+</tr>
+</thead>
+
+<tbody>
+<tr>
+<td>Windows x64\x86</td>
+<td align="center">x64</td>
+<td>AVS_SDK_1.9.2_Windows_x64</td>
+<td align="center">1.9.2</td>
+<td align="right">89.42 MB</td>
+</tr>
+
+<tr>
+<td>Windows x64\x86</td>
+<td align="center">x86</td>
+<td>AVS_SDK_1.9.2_Windows_x86</td>
+<td align="center">1.9.2</td>
+<td align="right">88.97 MB</td>
+</tr>
+
+<tr>
+<td>Windows x64\x86</td>
+<td align="center">x64</td>
+<td>Ethernet Adapter Complete Driver Pack_v27.8_WIN10_WIN11_x64</td>
+<td align="center">27.8</td>
+<td align="right">37.49 MB</td>
+</tr>
+
+<tr>
+<td>Windows x64\x86</td>
+<td align="center">x86</td>
+<td>Ethernet Adapter Complete Driver Pack_v27.8_WIN10_x86</td>
+<td align="center">27.8</td>
+<td align="right">11.40 MB</td>
+</tr>
+
+<tr>
+<td>Linux Ubuntu</td>
+<td align="center">x64</td>
+<td>AVS_SDK_1.9.3_Linux-x64 (Linux kernel newer than 3.13)</td>
+<td align="center">1.9.3</td>
+<td align="right">0.23 MB</td>
+</tr>
+
+<tr>
+<td>Linux Ubuntu</td>
+<td align="center">x86</td>
+<td>AVS_SDK_1.9.3_Linux-x86 (Linux kernel newer than 3.13)</td>
+<td align="center">1.9.3</td>
+<td align="right">0.24 MB</td>
+</tr>
+</tbody>
+</table>
+
+
+<div class="notices note" ><p>下載頁打開時只顯示下拉選單的第一個作業系統（Linux Ubuntu）。要看 Windows 檔案，請選 <strong>Windows x64\x86</strong>。</p>
+</div>
+
+
+<h2 id="documents">文件寫的支援作業系統</h2>
+
+<table>
+<thead>
+<tr>
+<th>文件</th>
+<th>Windows</th>
+<th>Linux</th>
+</tr>
+</thead>
+
+<tbody>
+<tr>
+<td>Datasheet（2024 年 1 月）</td>
+<td>Windows 7／8.1／10／11</td>
+<td>Ubuntu 12.04 LTS（Linux kernel 3.13 以後）</td>
+</tr>
+
+<tr>
+<td>AVS SDK 函式說明</td>
+<td>Windows 7 以後；平台 x86 與 x86-64</td>
+<td>Ubuntu 12.04 LTS 以後（Linux kernel 3.13 以後）</td>
+</tr>
+
+<tr>
+<td>下載頁（2026 年 12 月）</td>
+<td>Ethernet 驅動程式包標示 WIN10（x86）與 WIN10／WIN11（x64）</td>
+<td>AVS SDK 1.9.3，x86 與 x64</td>
+</tr>
+</tbody>
+</table>
+
+
+<div class="notices warning" ><p>Windows 7 請先聯絡 ADLINK 再導入：目前下載頁上的 Ethernet 驅動程式包標示為 Windows 10／11。</p>
+</div>
+
+
+<h2 id="which-file">我需要哪個檔案？</h2>
+
+<table>
+<thead>
+<tr>
+<th>目的</th>
+<th>安裝</th>
+</tr>
+</thead>
+
+<tbody>
+<tr>
+<td>使用 GigE 網路埠</td>
+<td>Intel® I210 Ethernet 驅動程式，從 ADLINK 下載頁或 Intel 下載（使用手冊 §2.2）</td>
+</tr>
+
+<tr>
+<td>控制 PoE（預算模式、每埠開關、監控）</td>
+<td>對應作業系統與位元的 AVS SDK。64 位元 Windows 裝 x64 SDK，32 位元 Windows 裝 x86 SDK</td>
+</tr>
+</tbody>
+</table>
+
+
+
+
+
+<footer class=" footline" >
+	
+</footer>
+
+        
+        </div> 
+        
+
+      </div>
+
+    <div id="navigation">
+        
+        
+        
+        
+            
+            
+                
+                    
+                    
+                
+                
+
+                    
+                    
+                        
+                    
+                    
+
+                    
+                        
+            
+            
+                
+                    
+                        
+                        
+                    
+                
+                
+
+                    
+                    
+                        
+                    
+                    
+
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                        
+                    
+                    
+
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                        
+                    
+                    
+
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+            
+        
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                        
+                    
+                    
+
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                        
+                    
+                    
+
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                    
+                
+                
+
+                    
+                    
+                        
+                    
+                    
+
+                    
+                        
+            
+            
+                
+                    
+                    
+                
+                
+
+                    
+                    
+                        
+                    
+                    
+
+                    
+                        
+            
+            
+                
+                    
+                        
+                        
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                        
+                        
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+            
+        
+                    
+            
+        
+                    
+            
+        
+        
+        
+
+
+	 
+	 
+		
+			<a class="nav nav-prev" href="/zh-tw/visioncard/gigevision/gie7/tools/" title="設定工具與 API"> <i class="fa fa-chevron-left"></i></a>
+		
+		
+			<a class="nav nav-next" href="/zh-tw/visioncard/gigevision/gie7/faq/" title="常見問題" style="margin-right: 0px;"><i class="fa fa-chevron-right"></i></a>
+		
+	
+    </div>
+
+    </section>
+    
+    <div style="left: -1000px; overflow: scroll; position: absolute; top: -1000px; border: none; box-sizing: content-box; height: 200px; margin: 0px; padding: 0px; width: 200px;">
+      <div style="border: none; box-sizing: content-box; height: 200px; margin: 0px; padding: 0px; width: 200px;"></div>
+    </div>
+    <script src="/js/clipboard.min.js?1798425075"></script>
+    <script src="/js/perfect-scrollbar.min.js?1798425075"></script>
+    <script src="/js/perfect-scrollbar.jquery.min.js?1798425075"></script>
+    <script src="/js/jquery.sticky.js?1798425075"></script>
+    <script src="/js/featherlight.min.js?1798425075"></script>
+    <script src="/js/highlight.pack.js?1798425075"></script>
+    <script>hljs.initHighlightingOnLoad();</script>
+    <script src="/js/modernizr.custom-3.6.0.js?1798425075"></script>
+    <script src="/js/learn.js?1798425075"></script>
+    <script src="/js/hugo-learn.js?1798425075"></script>
+
+    <link href="/mermaid/mermaid.css?1798425075" rel="stylesheet" />
+    <script src="/mermaid/mermaid.js?1798425075"></script>
+    <script>
+        mermaid.initialize({ startOnLoad: true });
+    </script>
+    
+<style>
+#body-inner img { cursor: zoom-in; transition: opacity .15s; }
+#body-inner img:hover { opacity: .85; }
+#img-lightbox {
+  position: fixed; inset: 0; z-index: 9999;
+  display: none; align-items: center; justify-content: center;
+  background: rgba(0,0,0,.88); cursor: zoom-out; padding: 2vmin;
+}
+#img-lightbox.open { display: flex; }
+#img-lightbox img {
+  max-width: 96vw; max-height: 94vh;
+  box-shadow: 0 4px 40px rgba(0,0,0,.6); cursor: zoom-out;
+  border-radius: 4px;
+}
+#img-lightbox .lb-hint {
+  position: fixed; top: 14px; right: 20px;
+  color: #eee; font-size: 13px; opacity: .8; user-select: none;
+}
+</style>
+<div id="img-lightbox" aria-hidden="true">
+  <span class="lb-hint">點任意處或按 Esc 關閉</span>
+  <img alt="放大圖" />
+</div>
+<script>
+(function () {
+  var box = document.getElementById('img-lightbox');
+  var big = box.querySelector('img');
+  function open(src, alt) {
+    big.src = src; big.alt = alt || '放大圖';
+    box.classList.add('open'); box.setAttribute('aria-hidden', 'false');
+  }
+  function close() {
+    box.classList.remove('open'); box.setAttribute('aria-hidden', 'true');
+    big.src = '';
+  }
+  var content = document.getElementById('body-inner');
+  if (content) {
+    content.addEventListener('click', function (e) {
+      var t = e.target;
+      if (t && t.tagName === 'IMG') {
+        e.preventDefault();
+        open(t.currentSrc || t.src, t.alt);
+      }
+    });
+  }
+  box.addEventListener('click', close);
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && box.classList.contains('open')) close();
+  });
+})();
+</script>
+
+<script>
+(function () {
+  var content = document.getElementById('body-inner');
+  if (!content) return;
+  var here = location.pathname;
+  content.querySelectorAll('a[href]').forEach(function (a) {
+    var href = a.getAttribute('href');
+    if (!href || href.charAt(0) === '#' || /^(mailto|tel|javascript):/i.test(href)) return;
+    var u;
+    try { u = new URL(href, location.href); } catch (e) { return; }
+    if (u.origin === location.origin && u.pathname === here) return; 
+    a.setAttribute('target', '_blank');
+    a.setAttribute('rel', 'noopener');
+  });
+})();
+</script>
+
+<style>
+#body-inner td code { white-space: normal; overflow-wrap: anywhere; }
+</style>
+
+<style>
+#body-inner .cols { display: flex; flex-wrap: wrap; gap: 20px; align-items: stretch; margin: 12px 0 18px; }
+#body-inner .cols > .col { flex: 3 1 420px; min-width: 0; border: 2px solid #1d8ac7; border-radius: 6px; background: #f4f9fd; padding: 0 14px 10px; }
+#body-inner .cols > .col.ono { flex: 2 1 320px; border-color: #e3000f; background: #fdf5f5; }
+#body-inner .cols > .col .col-title { margin: 0 -14px 10px; padding: 6px 14px; background: #1d8ac7; color: #fff; font-weight: 700; font-size: 1.05em; border-radius: 3px 3px 0 0; }
+#body-inner .cols > .col.ono .col-title { background: #e3000f; }
+#body-inner .cols > .col table { width: 100%; background: #fff; }
+#body-inner .cols > .col.skip { color: #888; font-style: italic; }
+#body-inner .cols td, #body-inner .cols td code { font-size: 13px; }
+</style>
+
+  </body>
+</html>
