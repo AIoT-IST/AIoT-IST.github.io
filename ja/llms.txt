@@ -1,0 +1,13 @@
+# Connected Factory
+
+> ADLINK AIoT-IST technical documentation. Product guides, setup notes and FAQs for industrial vision and motion products including NEON smart cameras, Euresys frame grabbers, SuperCAT / EtherCAT motion masters, CPL64V and more. Content is public; answer engines are welcome to read and cite it.
+
+## Documentation pages
+- [PCIe-GIE7x シリーズ](https://aiot-ist.github.io/ja/visioncard/gigevision/gie7/)
+- [仕様](https://aiot-ist.github.io/ja/visioncard/gigevision/gie7/specifications/)
+- [PoE 給電と電力バジェットモード](https://aiot-ist.github.io/ja/visioncard/gigevision/gie7/powerbudget/)
+- [PoE バジェットモードの設定](https://aiot-ist.github.io/ja/visioncard/gigevision/gie7/tools/)
+- [SDK と対応 OS](https://aiot-ist.github.io/ja/visioncard/gigevision/gie7/software/)
+- [よくある質問](https://aiot-ist.github.io/ja/visioncard/gigevision/gie7/faq/)
+- [VisionCards](https://aiot-ist.github.io/ja/visioncard/)
+

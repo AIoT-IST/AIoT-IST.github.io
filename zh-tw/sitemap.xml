@@ -109,6 +109,16 @@
                 />
     <xhtml:link
                 rel="alternate"
+                hreflang="ja"
+                href="https://aiot-ist.github.io/ja/visioncard/gigevision/gie7/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="ko"
+                href="https://aiot-ist.github.io/ko/visioncard/gigevision/gie7/"
+                />
+    <xhtml:link
+                rel="alternate"
                 hreflang="zh-tw"
                 href="https://aiot-ist.github.io/zh-tw/visioncard/gigevision/gie7/"
                 />
@@ -120,6 +130,16 @@
                 rel="alternate"
                 hreflang="en"
                 href="https://aiot-ist.github.io/visioncard/gigevision/gie7/specifications/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="ja"
+                href="https://aiot-ist.github.io/ja/visioncard/gigevision/gie7/specifications/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="ko"
+                href="https://aiot-ist.github.io/ko/visioncard/gigevision/gie7/specifications/"
                 />
     <xhtml:link
                 rel="alternate"
@@ -137,6 +157,16 @@
                 />
     <xhtml:link
                 rel="alternate"
+                hreflang="ja"
+                href="https://aiot-ist.github.io/ja/visioncard/gigevision/gie7/powerbudget/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="ko"
+                href="https://aiot-ist.github.io/ko/visioncard/gigevision/gie7/powerbudget/"
+                />
+    <xhtml:link
+                rel="alternate"
                 hreflang="zh-tw"
                 href="https://aiot-ist.github.io/zh-tw/visioncard/gigevision/gie7/powerbudget/"
                 />
@@ -148,6 +178,16 @@
                 rel="alternate"
                 hreflang="en"
                 href="https://aiot-ist.github.io/visioncard/gigevision/gie7/tools/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="ja"
+                href="https://aiot-ist.github.io/ja/visioncard/gigevision/gie7/tools/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="ko"
+                href="https://aiot-ist.github.io/ko/visioncard/gigevision/gie7/tools/"
                 />
     <xhtml:link
                 rel="alternate"
@@ -165,6 +205,16 @@
                 />
     <xhtml:link
                 rel="alternate"
+                hreflang="ja"
+                href="https://aiot-ist.github.io/ja/visioncard/gigevision/gie7/software/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="ko"
+                href="https://aiot-ist.github.io/ko/visioncard/gigevision/gie7/software/"
+                />
+    <xhtml:link
+                rel="alternate"
                 hreflang="zh-tw"
                 href="https://aiot-ist.github.io/zh-tw/visioncard/gigevision/gie7/software/"
                 />
@@ -176,6 +226,16 @@
                 rel="alternate"
                 hreflang="en"
                 href="https://aiot-ist.github.io/visioncard/gigevision/gie7/faq/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="ja"
+                href="https://aiot-ist.github.io/ja/visioncard/gigevision/gie7/faq/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="ko"
+                href="https://aiot-ist.github.io/ko/visioncard/gigevision/gie7/faq/"
                 />
     <xhtml:link
                 rel="alternate"
@@ -249,6 +309,16 @@
                 />
     <xhtml:link
                 rel="alternate"
+                hreflang="ja"
+                href="https://aiot-ist.github.io/ja/categories/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="ko"
+                href="https://aiot-ist.github.io/ko/categories/"
+                />
+    <xhtml:link
+                rel="alternate"
                 hreflang="zh-tw"
                 href="https://aiot-ist.github.io/zh-tw/categories/"
                 />
@@ -260,6 +330,16 @@
                 rel="alternate"
                 hreflang="en"
                 href="https://aiot-ist.github.io/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="ja"
+                href="https://aiot-ist.github.io/ja/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="ko"
+                href="https://aiot-ist.github.io/ko/"
                 />
     <xhtml:link
                 rel="alternate"
@@ -305,6 +385,16 @@
                 />
     <xhtml:link
                 rel="alternate"
+                hreflang="ja"
+                href="https://aiot-ist.github.io/ja/tags/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="ko"
+                href="https://aiot-ist.github.io/ko/tags/"
+                />
+    <xhtml:link
+                rel="alternate"
                 hreflang="zh-tw"
                 href="https://aiot-ist.github.io/zh-tw/tags/"
                 />
@@ -316,6 +406,16 @@
                 rel="alternate"
                 hreflang="en"
                 href="https://aiot-ist.github.io/visioncard/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="ja"
+                href="https://aiot-ist.github.io/ja/visioncard/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="ko"
+                href="https://aiot-ist.github.io/ko/visioncard/"
                 />
     <xhtml:link
                 rel="alternate"

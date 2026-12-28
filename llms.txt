@@ -27,7 +27,7 @@
 - [Specifications](https://aiot-ist.github.io/visioncard/gigevision/gie7/specifications/)
 - [FAQ](https://aiot-ist.github.io/eos-iseries/faq/)
 - [PoE power and budget modes](https://aiot-ist.github.io/visioncard/gigevision/gie7/powerbudget/)
-- [Setting tools and API](https://aiot-ist.github.io/visioncard/gigevision/gie7/tools/)
+- [PoE budget mode setting](https://aiot-ist.github.io/visioncard/gigevision/gie7/tools/)
 - [SDK and OS support](https://aiot-ist.github.io/visioncard/gigevision/gie7/software/)
 - [FAQ](https://aiot-ist.github.io/visioncard/gigevision/gie7/faq/)
 - [00-Datasheet](https://aiot-ist.github.io/dex_kvm/datasheet/)

@@ -13,7 +13,7 @@
 - [PCIe-GIE7x 系列](https://aiot-ist.github.io/zh-tw/visioncard/gigevision/gie7/)
 - [規格重點](https://aiot-ist.github.io/zh-tw/visioncard/gigevision/gie7/specifications/)
 - [PoE 供電與預算模式](https://aiot-ist.github.io/zh-tw/visioncard/gigevision/gie7/powerbudget/)
-- [設定工具與 API](https://aiot-ist.github.io/zh-tw/visioncard/gigevision/gie7/tools/)
+- [PoE 預算模式設定](https://aiot-ist.github.io/zh-tw/visioncard/gigevision/gie7/tools/)
 - [SDK 與作業系統支援](https://aiot-ist.github.io/zh-tw/visioncard/gigevision/gie7/software/)
 - [常見問題](https://aiot-ist.github.io/zh-tw/visioncard/gigevision/gie7/faq/)
 - [使用 Euresys Coaxlink 搭配端子板進行相機觸發](https://aiot-ist.github.io/zh-tw/euresys-grab-card/cxp-for-camera-triggering-with-encoder/)

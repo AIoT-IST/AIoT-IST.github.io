@@ -11,4 +11,14 @@
 		
 	</sitemap>
 	
+	<sitemap>
+	   	<loc>https://aiot-ist.github.io/ja/sitemap.xml</loc>
+		
+	</sitemap>
+	
+	<sitemap>
+	   	<loc>https://aiot-ist.github.io/ko/sitemap.xml</loc>
+		
+	</sitemap>
+	
 </sitemapindex>

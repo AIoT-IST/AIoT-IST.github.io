@@ -1,0 +1,1016 @@
+<!DOCTYPE html>
+<html lang="ja" class="js csstransforms3d">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="generator" content="Hugo 0.58.2" />
+    <meta name="description" content="">
+
+
+    <link rel="icon" href="/images/favicon.png" type="image/png">
+
+    <title>PoE 給電と電力バジェットモード :: Connected Factory</title>
+    <link rel="stylesheet" href="/css/custom-table.css">
+
+    
+    <link href="/css/nucleus.css?1798427084" rel="stylesheet">
+    <link href="/css/fontawesome-all.min.css?1798427084" rel="stylesheet">
+    <link href="/css/hybrid.css?1798427084" rel="stylesheet">
+    <link href="/css/featherlight.min.css?1798427084" rel="stylesheet">
+    <link href="/css/perfect-scrollbar.min.css?1798427084" rel="stylesheet">
+    <link href="/css/auto-complete.css?1798427084" rel="stylesheet">
+    <link href="/css/atom-one-dark-reasonable.css?1798427084" rel="stylesheet">
+    <link href="/css/theme.css?1798427084" rel="stylesheet">
+    <link href="/css/hugo-theme.css?1798427084" rel="stylesheet">
+    
+
+    <script src="/js/jquery-3.3.1.min.js?1798427084"></script>
+
+    <style>
+      :root #header + #content > #left > #rlblock_left{
+          display:none !important;
+      }
+      
+        :not(pre) > code + span.copy-to-clipboard {
+            display: none;
+        }
+      
+    </style>
+    
+
+
+
+
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"PoE 給電と電力バジェットモード","inLanguage":"ja","isPartOf":{"@type":"WebSite","name":"Connected Factory","url":"https://aiot-ist.github.io/"},"publisher":{"@type":"Organization","name":"ADLINK Technology"},"url":"https://aiot-ist.github.io/ja/visioncard/gigevision/gie7/powerbudget/"}</script>
+
+
+    
+    
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-KZXVWNR8SN"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-KZXVWNR8SN');
+    </script>
+
+  </head>
+  <body class="" data-url="/ja/visioncard/gigevision/gie7/powerbudget/">
+    <nav id="sidebar" class="">
+
+
+
+  <div id="header-wrapper">
+    <div id="header">
+      <a id="logo" href="https://aiot-ist.github.io/">
+  IST Connected Factory
+</a>
+
+    </div>
+    
+        <div class="searchbox">
+    <label for="search-by"><i class="fas fa-search"></i></label>
+    <input data-search-input id="search-by" type="search" placeholder="検索...">
+    <span data-search-clear=""><i class="fas fa-times"></i></span>
+</div>
+
+<script type="text/javascript" src="/js/lunr.min.js?1798427084"></script>
+<script type="text/javascript" src="/js/auto-complete.js?1798427084"></script>
+<script type="text/javascript">
+    
+        var baseurl = "https:\/\/aiot-ist.github.io\/\/ja";
+    
+</script>
+<script type="text/javascript" src="/js/search.js?1798427084"></script>
+
+    
+  </div>
+
+    <div class="highlightable">
+    <ul class="topics">
+
+        
+          
+          
+
+
+ 
+  
+    
+    <li data-nav-id="/ja/visioncard/" title="VisionCards" class="dd-item 
+        parent
+        
+        
+        ">
+      <a href="/ja/visioncard/">
+          VisionCards
+          
+      </a>
+      
+      
+        <ul>
+          
+          
+            
+          
+          
+          
+        
+          
+            
+            
+
+
+ 
+  
+    
+    <li data-nav-id="/ja/visioncard/gigevision/gie7/" title="PCIe-GIE7x シリーズ" class="dd-item 
+        parent
+        
+        
+        ">
+      <a href="/ja/visioncard/gigevision/gie7/">
+          PCIe-GIE7x シリーズ
+          
+      </a>
+      
+      
+        <ul>
+          
+          
+            
+          
+          
+          
+        
+          
+            
+            
+
+
+ 
+  
+    
+    <li data-nav-id="/ja/visioncard/gigevision/gie7/specifications/" title="仕様" class="dd-item 
+        
+        
+        
+        ">
+      <a href="/ja/visioncard/gigevision/gie7/specifications/">
+          仕様
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+            
+          
+            
+            
+
+
+ 
+  
+    
+    <li data-nav-id="/ja/visioncard/gigevision/gie7/powerbudget/" title="PoE 給電と電力バジェットモード" class="dd-item 
+        parent
+        active
+        
+        ">
+      <a href="/ja/visioncard/gigevision/gie7/powerbudget/">
+          PoE 給電と電力バジェットモード
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+            
+          
+            
+            
+
+
+ 
+  
+    
+    <li data-nav-id="/ja/visioncard/gigevision/gie7/tools/" title="PoE バジェットモードの設定" class="dd-item 
+        
+        
+        
+        ">
+      <a href="/ja/visioncard/gigevision/gie7/tools/">
+          PoE バジェットモードの設定
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+            
+          
+            
+            
+
+
+ 
+  
+    
+    <li data-nav-id="/ja/visioncard/gigevision/gie7/software/" title="SDK と対応 OS" class="dd-item 
+        
+        
+        
+        ">
+      <a href="/ja/visioncard/gigevision/gie7/software/">
+          SDK と対応 OS
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+            
+          
+            
+            
+
+
+ 
+  
+    
+    <li data-nav-id="/ja/visioncard/gigevision/gie7/faq/" title="よくある質問" class="dd-item 
+        
+        
+        
+        ">
+      <a href="/ja/visioncard/gigevision/gie7/faq/">
+          よくある質問
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+            
+          
+        
+        </ul>
+              
+    </li>
+  
+ 
+
+            
+          
+        
+        </ul>
+              
+    </li>
+  
+ 
+
+          
+         
+    </ul>
+
+    
+    
+
+    
+    <section id="prefooter">
+      <hr/>
+      <ul>
+      
+        <li>
+          <a class="padding">
+            <i class="fas fa-language fa-fw"></i>
+          <div class="select-style">
+            <select id="select-language" onchange="location = this.value;">
+          
+          
+          
+              
+              
+              
+                  
+              
+                  
+              
+                  
+              
+                  
+              
+              
+                <option value="https://aiot-ist.github.io/visioncard/gigevision/gie7/powerbudget/">English</option>
+              
+          
+              
+              
+              
+                  
+              
+                  
+              
+                  
+              
+                  
+              
+              
+                <option value="https://aiot-ist.github.io/zh-tw/visioncard/gigevision/gie7/powerbudget/">繁體中文</option>
+              
+          
+              
+              
+              
+                  
+              
+                  
+              
+                  
+              
+                  
+              
+              
+                <option value="https://aiot-ist.github.io/ja/visioncard/gigevision/gie7/powerbudget/" selected>日本語</option>
+              
+          
+              
+              
+              
+                  
+              
+                  
+              
+                  
+              
+                  
+              
+              
+                <option value="https://aiot-ist.github.io/ko/visioncard/gigevision/gie7/powerbudget/">한국어</option>
+              
+          
+        </select>
+        <svg version="1.1" id="Capa_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px"
+          width="255px" height="255px" viewBox="0 0 255 255" style="enable-background:new 0 0 255 255;" xml:space="preserve">
+          <g>
+            <g id="arrow-drop-down">
+              <polygon points="0,63.75 127.5,191.25 255,63.75 		" />
+            </g>
+          </g>
+        </svg>
+        </div>
+        </a>
+        </li>
+      
+      
+      
+      </ul>
+    </section>
+    
+    <section id="footer">
+      <p>Built with <a href="http://gohugo.io/">Hugo</a> and <a href="https://github.com/matcornic/hugo-theme-learn">learn theme</a></p>
+<p>Copyright 2020, <a href="https://www.adlinktech.com">ADLINK IST Connected Factory</a></p>
+
+    </section>
+  </div>
+</nav>
+
+
+
+
+
+        <section id="body">
+        <div id="overlay"></div>
+        <div class="padding highlightable">
+              
+              <div>
+                <div id="top-bar">
+                
+                
+                <div id="breadcrumbs" itemscope="" itemtype="http://data-vocabulary.org/Breadcrumb">
+                    <span id="sidebar-toggle-span">
+                        <a href="#" id="sidebar-toggle" data-sidebar-toggle="">
+                          <i class="fas fa-bars"></i>
+                        </a>
+                    </span>
+                  
+                  <span class="links">
+                 
+                 
+                    
+          
+          
+            
+            
+          
+          
+            
+            
+          
+          
+            
+            
+          
+          
+            <a href='/ja/'>Connected Factory</a> > <a href='/ja/visioncard/'>VisionCards</a> > <a href='/ja/visioncard/gigevision/gie7/'>PCIe-GIE7x シリーズ</a> > PoE 給電と電力バジェットモード
+          
+         
+          
+         
+          
+         
+          
+        
+                 
+                  </span>
+                </div>
+                
+              </div>
+            </div>
+            
+        <div id="head-tags">
+        
+        </div>
+        
+        <div id="body-inner">
+          
+            <h1>
+              
+              PoE 給電と電力バジェットモード
+            </h1>
+          
+
+        
+
+
+
+
+	
+
+
+<style>
+#body-inner .tablefix-wrap { overflow-x: auto; margin: 1rem 0; }
+#body-inner .tablefix-wrap table { margin: 0; }
+#body-inner td.tf-short, #body-inner th.tf-short { white-space: nowrap; }
+#body-inner td code { white-space: nowrap !important; word-break: keep-all !important; }
+@media (max-width: 1024px) { #body-inner h1 { font-size: 2.2rem; } }
+@media (max-width: 480px) { #body-inner h1 { font-size: 1.6rem; } #body-inner h2 { font-size: 1.4rem; } }
+</style>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  document.querySelectorAll("#body-inner table").forEach(function (t) {
+    if (!t.parentNode.classList.contains("tablefix-wrap")) {
+      var w = document.createElement("div"); w.className = "tablefix-wrap";
+      t.parentNode.insertBefore(w, t); w.appendChild(t);
+    }
+    t.querySelectorAll("td, th").forEach(function (c) {
+      if (c.textContent.trim().length <= 14) c.classList.add("tf-short");
+    });
+  });
+});
+</script>
+
+
+<p>PCIe-GIE74P／GIE72P の PoE 給電の仕組み、給電できる電力、どのポートに給電するかの決め方。
+出典：PCIe-GIE7x ユーザーマニュアル rev. 3.1（§1.5）、PCIe-GIE7xP データシート、PCIe-GIE74P Power Budget Mode Guide（2023 年 2 月）。</p>
+
+<h2 id="summary">概要</h2>
+
+<table>
+<thead>
+<tr>
+<th>項目</th>
+<th>値</th>
+<th>出典</th>
+</tr>
+</thead>
+
+<tbody>
+<tr>
+<td>1 ポートあたりの最大電力</td>
+<td>PoE+（802.3at）：ボード側（PSE）30.0 W、カメラ側（PD）25.5 W</td>
+<td>マニュアル Table 1-1</td>
+</tr>
+
+<tr>
+<td>PoE バジェット合計（PCIe スロットのみ）</td>
+<td>20 W</td>
+<td>マニュアル Table 1-7</td>
+</tr>
+
+<tr>
+<td>PoE バジェット合計（4-pin Molex コネクタ接続時）</td>
+<td>61.6 W（スロットの 20 W は加算されません）</td>
+<td>マニュアル Table 1-7</td>
+</tr>
+
+<tr>
+<td>バジェット超過時</td>
+<td>ボードとカメラを保護するため PoE 給電を遮断</td>
+<td>マニュアル §1.5.3</td>
+</tr>
+
+<tr>
+<td>ポート優先順位</td>
+<td>固定：Port 1 &gt; Port 2 &gt; Port 3 &gt; Port 4。変更不可</td>
+<td>マニュアル Table 1-6</td>
+</tr>
+
+<tr>
+<td>バジェットモード</td>
+<td>消費電力モード（実消費電力）または PoE クラスモード（クラス値）</td>
+<td>Power Budget Mode Guide</td>
+</tr>
+</tbody>
+</table>
+
+<h2 id="poe-parameters">PoE と PoE+ のパラメータ</h2>
+
+<table>
+<thead>
+<tr>
+<th></th>
+<th align="center">PoE（IEEE 802.3af）</th>
+<th align="center">PoE+（IEEE 802.3at）</th>
+</tr>
+</thead>
+
+<tbody>
+<tr>
+<td>カメラ側（PD）で使える電力</td>
+<td align="center">12.95 W</td>
+<td align="center">25.5 W</td>
+</tr>
+
+<tr>
+<td>ボード側（PSE）の最大出力</td>
+<td align="center">15.4 W</td>
+<td align="center">30.0 W</td>
+</tr>
+
+<tr>
+<td>ボード側（PSE）の電圧範囲</td>
+<td align="center">44.0 ～ 57.0 V</td>
+<td align="center">50.0 ～ 57.0 V</td>
+</tr>
+
+<tr>
+<td>カメラ側（PD）の電圧範囲</td>
+<td align="center">37.0 ～ 57.0 V</td>
+<td align="center">42.5 ～ 57.0 V</td>
+</tr>
+
+<tr>
+<td>最大電流</td>
+<td align="center">350 mA/mode</td>
+<td align="center">600 mA/mode</td>
+</tr>
+</tbody>
+</table>
+
+<p><img src="/VisionCard/GigEVision/GIE7/PowerBudget/images/poe_params.png" alt="PoE and PoE+ parameters" />
+<em>ユーザーマニュアル Table 1-1</em></p>
+
+<h2 id="poe-class">PoE クラス別の電力</h2>
+
+<p>ボードは各カメラの PoE クラスを読み取ります。クラスを通知しないカメラは Class 0 として扱います。</p>
+
+<table>
+<thead>
+<tr>
+<th>PoE クラス</th>
+<th align="center">0</th>
+<th align="center">1</th>
+<th align="center">2</th>
+<th align="center">3</th>
+<th align="center">4</th>
+</tr>
+</thead>
+
+<tbody>
+<tr>
+<td>ボード側（PSE）出力</td>
+<td align="center">15.4 W</td>
+<td align="center">4.0 W</td>
+<td align="center">7.0 W</td>
+<td align="center">15.4 W</td>
+<td align="center">30.0 W（PoE+ のみ）</td>
+</tr>
+
+<tr>
+<td>カメラ側（PD）の必要電力</td>
+<td align="center">0.44 ～ 12.95 W</td>
+<td align="center">0.44 ～ 3.84 W</td>
+<td align="center">3.84 ～ 6.49 W</td>
+<td align="center">6.49 ～ 12.95 W</td>
+<td align="center">12.95 ～ 25.5 W</td>
+</tr>
+</tbody>
+</table>
+
+
+<div class="notices note" ><p>ケーブルの抵抗で電圧降下が発生します。マニュアルの例：Class 3 のカメラにボードは最大 15.4 W を供給しますが、100 m のケーブルではカメラに届くのは 12.95 W までです。</p>
+</div>
+
+
+<h2 id="budget-priority">電力バジェットとポート優先順位</h2>
+
+<table>
+<thead>
+<tr>
+<th>PoE 電源</th>
+<th align="center">バジェット</th>
+</tr>
+</thead>
+
+<tbody>
+<tr>
+<td>PCIe スロットのみ</td>
+<td align="center">20 W</td>
+</tr>
+
+<tr>
+<td>4-pin 12 V Molex コネクタ（CN3）</td>
+<td align="center">61.6 W</td>
+</tr>
+</tbody>
+</table>
+
+<p><img src="/VisionCard/GigEVision/GIE7/PowerBudget/images/power_budget.png" alt="PoE power budget" />
+<em>ユーザーマニュアル Table 1-7。120 W の列は PCIe-GIE74 PRO のみです。</em></p>
+
+<p>全ポートに十分な電力がない場合、優先順位の高いポートから給電します。優先順位は固定です。</p>
+
+<p><img src="/VisionCard/GigEVision/GIE7/PowerBudget/images/port_priority.png" alt="PoE port priority" />
+<em>ユーザーマニュアル Table 1-6</em></p>
+
+<h2 id="budget-modes">2 つのバジェットモード</h2>
+
+<table>
+<thead>
+<tr>
+<th>モード</th>
+<th>カメラごとに確保するバジェット</th>
+<th align="center">API 値</th>
+</tr>
+</thead>
+
+<tbody>
+<tr>
+<td>消費電力モード（Power Consumption、可変バジェット）</td>
+<td>カメラの実消費電力</td>
+<td align="center"><code>0</code></td>
+</tr>
+
+<tr>
+<td>PoE クラスモード（PoE Class、固定バジェット）</td>
+<td>カメラの PoE クラス（上のクラス表を参照）</td>
+<td align="center"><code>1</code></td>
+</tr>
+</tbody>
+</table>
+
+<p>切り替え方法は <a href="/ja/visioncard/gigevision/gie7/tools/">PoE バジェットモードの設定</a> を参照してください。</p>
+
+<p><img src="/VisionCard/GigEVision/GIE7/PowerBudget/images/budget_modes.png" alt="Two power budget modes" />
+<em>Power Budget Mode Guide</em></p>
+
+<h2 id="examples">例</h2>
+
+<table>
+<thead>
+<tr>
+<th>ケース</th>
+<th>消費電力モード</th>
+<th>PoE クラスモード</th>
+</tr>
+</thead>
+
+<tbody>
+<tr>
+<td>30 W のカメラ 2 台、4-pin Molex 接続（61.6 W）</td>
+<td>任意の 2 ポート：60 W ≤ 61.6 W</td>
+<td>任意の 2 ポート：2 × 30 W = 60 W ≤ 61.6 W</td>
+</tr>
+
+<tr>
+<td>Class 4 のカメラ 4 台、4-pin Molex 接続（61.6 W）</td>
+<td>カメラの実消費電力でバジェットを計算</td>
+<td>1 ポートあたり 30 W を確保するため、給電できるのは 2 ポートのみ（優先順位により Port 1 と Port 2）</td>
+</tr>
+
+<tr>
+<td>6 ～ 8 W の Class 2 カメラ 3 台、PCIe スロットのみ（20 W）</td>
+<td>2 台までは使用可、3 台目は不安定（18 ～ 21 W）</td>
+<td>1 ポートあたり 7 W を確保：2 台は使用可（14 W）、3 台目は不可（21 W）</td>
+</tr>
+</tbody>
+</table>
+
+<p>3 行目は Power Budget Mode Guide の例です：</p>
+
+<p><img src="/VisionCard/GigEVision/GIE7/PowerBudget/images/mode_example.png" alt="Budget mode example" />
+<em>Power Budget Mode Guide、4-pin Molex コネクタなしの例</em></p>
+
+
+<div class="notices warning" ><p>合計がバジェットに近い場合（例：61.6 W のバジェットに 4 × 15 W）、全カメラが同時に起動したときのボードの動作は資料に記載がありません。バジェットに近い構成で設計する前に、カメラの型番、PoE クラス、ケーブル長を ADLINK にご相談ください。</p>
+</div>
+
+
+
+
+
+
+<footer class=" footline" >
+	
+</footer>
+
+        
+        </div> 
+        
+
+      </div>
+
+    <div id="navigation">
+        
+        
+        
+        
+            
+            
+                
+                    
+                    
+                
+                
+
+                    
+                    
+                        
+                    
+                    
+
+                    
+                        
+            
+            
+                
+                    
+                    
+                
+                
+
+                    
+                    
+                        
+                    
+                    
+
+                    
+                        
+            
+            
+                
+                    
+                    
+                
+                
+
+                    
+                    
+                        
+                    
+                    
+
+                    
+                        
+            
+            
+                
+                    
+                        
+                        
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                        
+                        
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+            
+        
+                    
+            
+        
+                    
+            
+        
+        
+        
+
+
+	 
+	 
+		
+			<a class="nav nav-prev" href="/ja/visioncard/gigevision/gie7/specifications/" title="仕様"> <i class="fa fa-chevron-left"></i></a>
+		
+		
+			<a class="nav nav-next" href="/ja/visioncard/gigevision/gie7/tools/" title="PoE バジェットモードの設定" style="margin-right: 0px;"><i class="fa fa-chevron-right"></i></a>
+		
+	
+    </div>
+
+    </section>
+    
+    <div style="left: -1000px; overflow: scroll; position: absolute; top: -1000px; border: none; box-sizing: content-box; height: 200px; margin: 0px; padding: 0px; width: 200px;">
+      <div style="border: none; box-sizing: content-box; height: 200px; margin: 0px; padding: 0px; width: 200px;"></div>
+    </div>
+    <script src="/js/clipboard.min.js?1798427084"></script>
+    <script src="/js/perfect-scrollbar.min.js?1798427084"></script>
+    <script src="/js/perfect-scrollbar.jquery.min.js?1798427084"></script>
+    <script src="/js/jquery.sticky.js?1798427084"></script>
+    <script src="/js/featherlight.min.js?1798427084"></script>
+    <script src="/js/highlight.pack.js?1798427084"></script>
+    <script>hljs.initHighlightingOnLoad();</script>
+    <script src="/js/modernizr.custom-3.6.0.js?1798427084"></script>
+    <script src="/js/learn.js?1798427084"></script>
+    <script src="/js/hugo-learn.js?1798427084"></script>
+
+    <link href="/mermaid/mermaid.css?1798427084" rel="stylesheet" />
+    <script src="/mermaid/mermaid.js?1798427084"></script>
+    <script>
+        mermaid.initialize({ startOnLoad: true });
+    </script>
+    
+<style>
+#body-inner img { cursor: zoom-in; transition: opacity .15s; }
+#body-inner img:hover { opacity: .85; }
+#img-lightbox {
+  position: fixed; inset: 0; z-index: 9999;
+  display: none; align-items: center; justify-content: center;
+  background: rgba(0,0,0,.88); cursor: zoom-out; padding: 2vmin;
+}
+#img-lightbox.open { display: flex; }
+#img-lightbox img {
+  max-width: 96vw; max-height: 94vh;
+  box-shadow: 0 4px 40px rgba(0,0,0,.6); cursor: zoom-out;
+  border-radius: 4px;
+}
+#img-lightbox .lb-hint {
+  position: fixed; top: 14px; right: 20px;
+  color: #eee; font-size: 13px; opacity: .8; user-select: none;
+}
+</style>
+<div id="img-lightbox" aria-hidden="true">
+  <span class="lb-hint">點任意處或按 Esc 關閉</span>
+  <img alt="放大圖" />
+</div>
+<script>
+(function () {
+  var box = document.getElementById('img-lightbox');
+  var big = box.querySelector('img');
+  function open(src, alt) {
+    big.src = src; big.alt = alt || '放大圖';
+    box.classList.add('open'); box.setAttribute('aria-hidden', 'false');
+  }
+  function close() {
+    box.classList.remove('open'); box.setAttribute('aria-hidden', 'true');
+    big.src = '';
+  }
+  var content = document.getElementById('body-inner');
+  if (content) {
+    content.addEventListener('click', function (e) {
+      var t = e.target;
+      if (t && t.tagName === 'IMG') {
+        e.preventDefault();
+        open(t.currentSrc || t.src, t.alt);
+      }
+    });
+  }
+  box.addEventListener('click', close);
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && box.classList.contains('open')) close();
+  });
+})();
+</script>
+
+<script>
+(function () {
+  var content = document.getElementById('body-inner');
+  if (!content) return;
+  var here = location.pathname;
+  content.querySelectorAll('a[href]').forEach(function (a) {
+    var href = a.getAttribute('href');
+    if (!href || href.charAt(0) === '#' || /^(mailto|tel|javascript):/i.test(href)) return;
+    var u;
+    try { u = new URL(href, location.href); } catch (e) { return; }
+    if (u.origin === location.origin && u.pathname === here) return; 
+    a.setAttribute('target', '_blank');
+    a.setAttribute('rel', 'noopener');
+  });
+})();
+</script>
+
+<style>
+#body-inner td code { white-space: normal; overflow-wrap: anywhere; }
+</style>
+
+<style>
+#body-inner .cols { display: flex; flex-wrap: wrap; gap: 20px; align-items: stretch; margin: 12px 0 18px; }
+#body-inner .cols > .col { flex: 3 1 420px; min-width: 0; border: 2px solid #1d8ac7; border-radius: 6px; background: #f4f9fd; padding: 0 14px 10px; }
+#body-inner .cols > .col.ono { flex: 2 1 320px; border-color: #e3000f; background: #fdf5f5; }
+#body-inner .cols > .col .col-title { margin: 0 -14px 10px; padding: 6px 14px; background: #1d8ac7; color: #fff; font-weight: 700; font-size: 1.05em; border-radius: 3px 3px 0 0; }
+#body-inner .cols > .col.ono .col-title { background: #e3000f; }
+#body-inner .cols > .col table { width: 100%; background: #fff; }
+#body-inner .cols > .col.skip { color: #888; font-style: italic; }
+#body-inner .cols td, #body-inner .cols td code { font-size: 13px; }
+</style>
+
+  </body>
+</html>
