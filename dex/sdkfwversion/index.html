@@ -13,18 +13,18 @@
     <link rel="stylesheet" href="/css/custom-table.css">
 
     
-    <link href="/css/nucleus.css?1798507574" rel="stylesheet">
-    <link href="/css/fontawesome-all.min.css?1798507574" rel="stylesheet">
-    <link href="/css/hybrid.css?1798507574" rel="stylesheet">
-    <link href="/css/featherlight.min.css?1798507574" rel="stylesheet">
-    <link href="/css/perfect-scrollbar.min.css?1798507574" rel="stylesheet">
-    <link href="/css/auto-complete.css?1798507574" rel="stylesheet">
-    <link href="/css/atom-one-dark-reasonable.css?1798507574" rel="stylesheet">
-    <link href="/css/theme.css?1798507574" rel="stylesheet">
-    <link href="/css/hugo-theme.css?1798507574" rel="stylesheet">
+    <link href="/css/nucleus.css?1798517229" rel="stylesheet">
+    <link href="/css/fontawesome-all.min.css?1798517229" rel="stylesheet">
+    <link href="/css/hybrid.css?1798517229" rel="stylesheet">
+    <link href="/css/featherlight.min.css?1798517229" rel="stylesheet">
+    <link href="/css/perfect-scrollbar.min.css?1798517229" rel="stylesheet">
+    <link href="/css/auto-complete.css?1798517229" rel="stylesheet">
+    <link href="/css/atom-one-dark-reasonable.css?1798517229" rel="stylesheet">
+    <link href="/css/theme.css?1798517229" rel="stylesheet">
+    <link href="/css/hugo-theme.css?1798517229" rel="stylesheet">
     
 
-    <script src="/js/jquery-3.3.1.min.js?1798507574"></script>
+    <script src="/js/jquery-3.3.1.min.js?1798517229"></script>
 
     <style>
       :root #header + #content > #left > #rlblock_left{
@@ -76,14 +76,14 @@
     <span data-search-clear=""><i class="fas fa-times"></i></span>
 </div>
 
-<script type="text/javascript" src="/js/lunr.min.js?1798507574"></script>
-<script type="text/javascript" src="/js/auto-complete.js?1798507574"></script>
+<script type="text/javascript" src="/js/lunr.min.js?1798517229"></script>
+<script type="text/javascript" src="/js/auto-complete.js?1798517229"></script>
 <script type="text/javascript">
     
         var baseurl = "https:\/\/aiot-ist.github.io\/";
     
 </script>
-<script type="text/javascript" src="/js/search.js?1798507574"></script>
+<script type="text/javascript" src="/js/search.js?1798517229"></script>
 
     
   </div>
@@ -4404,22 +4404,91 @@ FW-C7 <a href="https://sftp.adlinktech.com/image/DEX-100/Version/dex100_c7_20191
     <div style="left: -1000px; overflow: scroll; position: absolute; top: -1000px; border: none; box-sizing: content-box; height: 200px; margin: 0px; padding: 0px; width: 200px;">
       <div style="border: none; box-sizing: content-box; height: 200px; margin: 0px; padding: 0px; width: 200px;"></div>
     </div>
-    <script src="/js/clipboard.min.js?1798507574"></script>
-    <script src="/js/perfect-scrollbar.min.js?1798507574"></script>
-    <script src="/js/perfect-scrollbar.jquery.min.js?1798507574"></script>
-    <script src="/js/jquery.sticky.js?1798507574"></script>
-    <script src="/js/featherlight.min.js?1798507574"></script>
-    <script src="/js/highlight.pack.js?1798507574"></script>
+    <script src="/js/clipboard.min.js?1798517229"></script>
+    <script src="/js/perfect-scrollbar.min.js?1798517229"></script>
+    <script src="/js/perfect-scrollbar.jquery.min.js?1798517229"></script>
+    <script src="/js/jquery.sticky.js?1798517229"></script>
+    <script src="/js/featherlight.min.js?1798517229"></script>
+    <script src="/js/highlight.pack.js?1798517229"></script>
     <script>hljs.initHighlightingOnLoad();</script>
-    <script src="/js/modernizr.custom-3.6.0.js?1798507574"></script>
-    <script src="/js/learn.js?1798507574"></script>
-    <script src="/js/hugo-learn.js?1798507574"></script>
+    <script src="/js/modernizr.custom-3.6.0.js?1798517229"></script>
+    <script src="/js/learn.js?1798517229"></script>
+    <script src="/js/hugo-learn.js?1798517229"></script>
 
-    <link href="/mermaid/mermaid.css?1798507574" rel="stylesheet" />
-    <script src="/mermaid/mermaid.js?1798507574"></script>
+    <link href="/mermaid/mermaid.css?1798517229" rel="stylesheet" />
+    <script src="/mermaid/mermaid.js?1798517229"></script>
     <script>
         mermaid.initialize({ startOnLoad: true });
     </script>
+    
+<style>
+#body-inner .tablefix-wrap { overflow-x: auto; margin: 1rem 0; }
+#body-inner .tablefix-wrap table { margin: 0; }
+#body-inner .tf-short { white-space: nowrap; }
+#body-inner td code { white-space: nowrap !important; word-break: keep-all !important; }
+#body-inner pre { overflow-x: auto; }
+ 
+@media (hover: none), (max-width: 800px) { #body-inner .anchor { display: none; } }
+#body-inner pre code { white-space: pre !important; word-break: normal !important; overflow-wrap: normal !important; }
+</style>
+<script>
+(function () {
+  var LIMIT = 14;
+  function own(e) {
+    var s = "";
+    e.childNodes.forEach(function (n) { if (n.nodeType === 3) s += n.textContent; });
+    return s.trim();
+  }
+  function lines(e) {                       
+    var max = 0;
+    e.childNodes.forEach(function (n) {
+      if (n.nodeType !== 3 || !n.textContent.trim()) return;
+      var r = document.createRange(); r.selectNodeContents(n);
+      var rs = Array.prototype.filter.call(r.getClientRects(), function (x) { return x.width > 0 && x.height > 0; })
+        .map(function (x) { return [x.top + x.height / 2, x.height]; }).sort(function (a, b) { return a[0] - b[0]; });
+      var k = rs.length ? 1 : 0;
+      for (var i = 1; i < rs.length; i++) if (rs[i][0] - rs[i - 1][0] > 0.6 * Math.min(rs[i][1], rs[i - 1][1])) k++;
+      if (k > max) max = k;
+    });
+    return max;
+  }
+  function isShort(e) { var o = own(e); return o && o.length <= LIMIT; }
+  function fit(root) {
+    root.querySelectorAll("h1, h2, h3, h4").forEach(function (h) {
+      h.style.fontSize = "";
+      if (!isShort(h)) return;
+      var fs = parseFloat(getComputedStyle(h).fontSize), n = 0;
+      while (lines(h) > 1 && fs > 16 && n++ < 25) { fs *= 0.92; h.style.fontSize = fs + "px"; }
+    });
+    root.querySelectorAll("p, li").forEach(function (p) {
+      p.style.whiteSpace = "";
+      if (!isShort(p) || lines(p) <= 1) return;
+      p.style.whiteSpace = "nowrap";
+      if (p.scrollWidth > p.clientWidth + 1) p.style.whiteSpace = "";
+    });
+  }
+  function init() {
+    var root = document.getElementById("body-inner");
+    if (!root) return;
+    root.querySelectorAll("table").forEach(function (t) {
+      if (!t.parentNode.classList.contains("tablefix-wrap")) { var w = document.createElement("div"); w.className = "tablefix-wrap"; t.parentNode.insertBefore(w, t); w.appendChild(t); }
+      t.querySelectorAll("td, th").forEach(function (c) { if (c.textContent.trim().length <= LIMIT || isShort(c)) c.classList.add("tf-short"); });
+    });
+    root.querySelectorAll("code, strong, b, em, a, span").forEach(function (e) {
+      if (e.closest("pre") || e.classList.contains("anchor")) return;
+      var t = e.textContent.trim();
+      if (t && t.length <= LIMIT) e.classList.add("tf-short");
+    });
+    fit(root);
+    window.addEventListener("load", function () { fit(root); });            
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { fit(root); });
+    var timer;
+    window.addEventListener("resize", function () { clearTimeout(timer); timer = setTimeout(function () { fit(root); }, 150); });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
+})();
+</script>
+
     
 <style>
 #body-inner img { cursor: zoom-in; transition: opacity .15s; }
